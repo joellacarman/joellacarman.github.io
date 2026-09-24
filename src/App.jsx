@@ -4,82 +4,60 @@ import { Nav } from './components/Nav';
 import { ScrollableContent } from './components/ScrollableContent';
 import { Modal } from './components/Modal';
 import { publications } from './data/publications';
-import { getAllEntries } from './data/publications';
 import './App.scss';
 
 function App() {
-  const entries = getAllEntries();
-  const [selectedEntry, setselectedEntry] = useState(entries[0].id || null);
-  const [selectedCategory, setSelectedCategory] = useState(null);
+  
   const [aboutOpen, setAboutOpen] = useState(false);
   const [resumeOpen, setResumeOpen] = useState(false);
-
-
-  // When publication changes, reset category
+  const [selectedPublication, setSelectedPublication] = useState(null);
+  
   const handlePublicationSelect = (pubId) => {
-    setselectedEntry(pubId);
-    // Set default category for new publication
-    const pub = publications.find(p => p.id === pubId);
-    if (pub && pub.layout === 'text-grid') {
-      setSelectedCategory(pub.articles[0]?.id || null);
-    } else if (pub && pub.layout === 'image-grid') {
-      const categories = [...new Set(pub.articles.map(a => a.category))];
-      setSelectedCategory(categories[0] || null);
-    }
+    setSelectedPublication(pubId);
+    console.log(selectedPublication)
   };
+  // const [showIcon, setShowIcon] = useState(true);
+  // const handleMouseOver = () => {
+  //   setShowIcon(false)
+  // }
+  // const handleMouseLeave = () => {
+  //   setShowIcon(true)
+  // }
 
   const aboutContent = (
     <div>
-      <p>
-        Hi! I'm a designer and developer focused on creating beautiful, functional digital experiences.
-      </p>
-      <p>
-        With expertise in both design and development, I bridge the gap between aesthetic vision and technical implementation.
-      </p>
-      <p>
-        Feel free to reach out if you'd like to collaborate or chat about design, technology, or anything in between.
-      </p>
+      TK
     </div>
   );
 
   const resumeContent = (
     <div>
-      <h3>Experience</h3>
-      <p><strong>Design Director</strong> at Creative Studio (2022 - Present)</p>
-      <p>Led design initiatives across multiple projects, collaborating with cross-functional teams.</p>
-      
-      <p><strong>Freelance Designer & Developer</strong> (2018 - 2022)</p>
-      <p>Worked with various clients to deliver custom design and development solutions.</p>
-      
-      <h3>Skills</h3>
-      <p>UI/UX Design • Web Development • React • Typography • Illustration • Motion Design</p>
-      
-      <h3>Education</h3>
-      <p><strong>BFA in Graphic Design</strong> - Your University, Graduation 2018</p>
+      TK
     </div>
   );
 
   return (
-    <div className="app">
-      <Header 
-        onAboutClick={() => setAboutOpen(true)}
-        onResumeClick={() => setResumeOpen(true)}
-      />
+    <div className="app" 
+      // onMouseOver={() => handleMouseOver() } 
+      // onMouseLeave={() => handleMouseLeave() }
+      // style={{ cursor: "url('/assets/img/eye.svg'), auto" }}
+    >
+
       
       <div className="main-content">
-        <Nav 
-          publications={publications}
-          selectedEntry={selectedEntry}
-          selectedCategory={selectedCategory}
-          onPublicationSelect={handlePublicationSelect}
-          onCategorySelect={setSelectedCategory}
-        />
-        
+      <Header 
+        // onAboutClick={() => setAboutOpen(true)}
+        // onResumeClick={() => setResumeOpen(true)}
+        // showIcon={showIcon}
+        publications={publications}
+        selectedPublication={selectedPublication}
+        onPublicationSelect={handlePublicationSelect}
+      />
         <ScrollableContent 
-          selectedEntry={selectedEntry}
-          selectedCategory={selectedCategory}
+          selectedPublication={selectedPublication}
         />
       </div>
+      {/* <div className="type-credit">Headline set in Gregam by Charlie Le Maignan</div> */}
 
       <Modal 
         isOpen={aboutOpen}

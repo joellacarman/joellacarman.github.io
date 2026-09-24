@@ -1,0 +1,52 @@
+@import '../_variables.scss';
+
+.text-grid-layout {
+  @include flex-column;
+}
+
+.article-row {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  align-items: stretch;
+}
+
+.article-image {
+  overflow: hidden;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+}
+
+.article-text {
+  background: #ffffff08;
+  
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+
+  h3 {
+    margin: 0 0 6px 0;
+    font-size: 21px;
+    font-weight: 600;
+    line-height: 1;
+    color: $color-text-primary;
+  }
+
+  time {
+    font-size: 9px;
+    font-weight: 400;
+    color: $color-text-tertiary;
+    margin-bottom: 20px;
+  }
+
+  p {
+    margin: 0;
+    line-height: 1.3;
+    color: $color-text-secondary;
+    font-size: 16px;
+  }
+}

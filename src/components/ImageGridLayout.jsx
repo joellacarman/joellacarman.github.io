@@ -1,59 +1,53 @@
-import { useState, useRef } from 'react';
+import { useState } from 'react';
 import { Lightbox } from './Lightbox';
-
-export function ImageGridLayout({ articles, categoryRefs }) {
+import './ImageGridLayout.scss';
+export function ImageGridLayout({ articles, publicationRefs, publication }) {
   const [selectedImage, setSelectedImage] = useState(null);
   
-  // Group articles by category while preserving order
-  const groupedByCategory = {};
-  const categoryOrder = [];
-  
-  articles.forEach(article => {
-    if (!groupedByCategory[article.category]) {
-      groupedByCategory[article.category] = [];
-      categoryOrder.push(article.category);
-    }
-    groupedByCategory[article.category].push(article);
-  });
-
   return (
     <>
-      <div className="image-grid-container">
-        {categoryOrder.map(category => (
-          <div 
-            key={category}
-            ref={el => {
-              if (categoryRefs) {
-                categoryRefs.current[category] = el;
-              }
-            }}
-            className="category-section"
-          >
-            <h3 className="category-header">{category}</h3>
-            <div className="image-grid-layout">
-              {groupedByCategory[category].map(article => {
-                const filetype = article.specialType === undefined ? 'webp' : article.specialType
-                return (
-                  <div 
-                    key={article.id}
-                    className="image-card"
-                    onClick={() => setSelectedImage({
-                      image: article.image || '',
-                      title: article.title,
-                      caption: article.caption,
-                      articleUrl: article.articleUrl
-                    })}
-                  >
-                    <img src={`/assets/img/${article.publicationId}/${article.image}.${filetype}`} alt={article.title} />
-                    <div className="image-overlay">
-                      <p>{article.title}</p>
-                    </div>
-                  </div>
-                )
-              })}
-            </div>
-          </div>
-        ))}
+      <div 
+        className="image-grid-container"
+        ref={el => {
+          if (publicationRefs) {
+            publicationRefs.current[publication] = el;
+          }
+        }}
+      >
+        <div className="image-grid-layout">
+          {articles.map(article => {
+            const filetype = article.specialType === undefined ? 'webp' : article.specialType
+            return (
+              <div 
+                key={article.id}
+                className={article.articleUrl ? "image-card link" : "image-card no-link"}
+                // onClick={() => setSelectedImage({
+                //   image: article.image || '',
+                //   title: article.title,
+                //   caption: article.caption,
+                //   articleUrl: article.articleUrl
+                // })}
+              >
+                <img src={`/assets/img/${article.publicationId}/${article.image}.${filetype}`} alt={article.title} />
+                {article.articleUrl && (
+                  <a href={article.articleUrl} target="_blank"><div className="image-overlay">read it</div></a>
+                )}
+                
+                <div className="article-label">
+                  <p className="article-title">{article.title}</p>
+                  <p className="article-role">
+                    { publication === 'others' ? ( 
+                      <span className="pub-title">{article.specificPub}</span> 
+                    ) : ( 
+                      <span className="pub-title">{publication}</span> 
+                    )}
+                    <span>{article.role}</span>
+                  </p>
+                </div>
+              </div>
+            )
+          })}
+        </div>
       </div>
       {selectedImage && (
         <Lightbox

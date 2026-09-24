@@ -1,0 +1,43 @@
+       .wb-viewport {
+          isolation: isolate;
+        }
+        .wb-puddle {
+          position: absolute;
+          top: -15px;
+          left: 0;
+          right: 0;
+          height: 32px;
+          z-index: 3;
+          pointer-events: none;
+          display: block;
+          overflow: visible;
+        }
+        .wb-droplet-layer {
+          position: absolute;
+          inset: 0;
+          pointer-events: none;
+          z-index: 3;
+        }
+        .wb-droplet {
+          position: absolute;
+          top: 22px;
+          width: 3px;
+          height: 4px;
+          background: rgba(151, 223, 232, 0.85);
+          border-radius: 50% 50% 50% 0;
+          transform: rotate(45deg);
+          opacity: 0.9;
+          animation: wb-drip 900ms ease-in forwards;
+        }
+        @keyframes wb-drip {
+          0%   { transform: translateY(0) rotate(45deg); opacity: 0.9; }
+          100% { transform: translateY(54px) rotate(45deg); opacity: 0; }
+        }
+        .wb-feed {
+          position: absolute;
+          inset: 0;
+          overflow-y: auto;
+          padding-top: 32px;
+          -webkit-mask-image: linear-gradient(to bottom, transparent 0px, black 32px);
+          mask-image: linear-gradient(to bottom, transparent 0px, black 32px);
+        }

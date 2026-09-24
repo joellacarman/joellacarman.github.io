@@ -2,7 +2,7 @@ export const publications = [
   {
     id: 'natgeo',
     name: 'National Geographic',
-    layout: 'text-grid',
+    layout: 'image-grid',
     articles: [
       {
         id: 'poy25',
@@ -10,31 +10,39 @@ export const publications = [
         publicationId: 'natgeo',
         content: 'This is the article content. You can add a detailed write-up here that will appear alongside the image.',
         image: 'poy25',
-        date: 'Nov. 2025'
+        date: 'Nov. 2025',
+        role: 'dev (react)',
+        hasAward: true,
+        articleUrl: 'https://www.nationalgeographic.com/photography/graphics/pictures-of-the-year-2025'
       },
       {
         id: 'hot-water',
         title: 'Hot water',
         publicationId: 'natgeo',
-        content: 'More article content goes here. Add as much text as you like.',
+        content: 'TKTKTKT.',
         image: 'hot-water',
-        date: 'Oct. 2025'
+        date: 'Oct. 2025',
+        role: 'design, dev (react), art direction',
+        articleUrl: 'https://www.nationalgeographic.com/environment/graphics/ocean-temperature-changes'
       },
-      {
-        id: 'penguins',
-        title: 'Secrets of the penguins',
-        publicationId: 'natgeo',
-        content: 'Additional article with more information and details.',
-        image: 'penguins',
-        date: 'TK Feb. 2025'
-      },
+      // {
+      //   id: 'penguins',
+      //   title: 'Secrets of the penguins',
+      //   publicationId: 'natgeo',
+      //   content: 'Additional article with more information and details.',
+      //   image: 'penguins',
+      //   date: 'TK Feb. 2025'
+      // },
       {
         id: 'religion',
         title: 'How will religions grow?',
         publicationId: 'natgeo',
         content: 'Additional article with more information and details.',
-        image: 'religion',
-        date: 'TK Jan. 2025'
+        image: 'religions',
+        date: 'TK Jan. 2025',
+        role: 'design, dev (react), story',
+        hasAward: true,
+        articleUrl: 'https://www.nationalgeographic.com/culture/graphics/world-religions-global-changes'
       },
     ]
   },
@@ -45,30 +53,53 @@ export const publications = [
     articles: [
       // Graphics category
       {
+        id: 'road-270',
+        title: 'Road to 270',
+        category: 'games',
+        publicationId: 'nbc',
+        image: 'road-270',
+        caption: 'TK tktkktkt',
+        role: 'design, dev (svelte)',
+        articleUrl: 'https://www.nbcnews.com/specials/road-to-270-electoral-college-interactive-map-2024-election'
+      },
+      {
+        id: 'money-laundering',
+        title: 'Drugs & money',
+        category: 'graphics',
+        publicationId: 'nbc',
+        image: 'money-laundering',
+        caption: 'TK tkktktktktk',
+        role: 'illustration, design',
+        articleUrl: 'https://www.nbcnews.com/investigations/marijuana-mexican-cartels-stunning-rise-chinese-money-launderers-rcna158030'
+      },
+      {
         id: 'spy-balloon',
-        title: 'Geometric Patterns',
+        title: 'The balloon was huge',
         category: 'graphics',
         publicationId: 'nbc',
         image: 'spy-balloon',
+        role: 'illustration, design',
         caption: 'This <a href="https://www.nbcnews.com/politics/national-security/downed-chinese-balloon-was-200-feet-tall-us-military-says-rcna69371">grapiic</a> has enjoyed 1.5M views on Twitter.',
         articleUrl: 'https://x.com/TomNamako/status/1622755810278359042'
       },
       {
         id: 'fdic',
-        title: 'Silicon Valley Bank',
+        title: 'Silicon Valley Bank failure',
         category: 'graphics',
         publicationId: 'nbc',
         image: 'fdic',
-        caption: 'Exploring color relationships in design',
+        caption: 'TKTKT',
+        role: 'illustration, design',
         articleUrl: 'https://www.nbcnews.com/data-graphics/fdic-bank-collapse-deposit-insurance-rcna75066'
       },
       {
         id: 'election-deniers',
-        title: 'Election Deniers',
+        title: 'Election deniers',
         category: 'graphics',
         publicationId: 'nbc',
         image: 'election-deniers',
-        caption: 'Typographic exploration and pairing',
+        caption: 'tktktk',
+        role: 'dev (d3)',
         articleUrl: 'https://www.nbcnews.com/politics/2022-election/republicans-denied-questioned-2020-election-on-ballot-rcna55824'
       },
       // Illustration category
@@ -79,17 +110,10 @@ export const publications = [
         publicationId: 'nbc',
         image: 'pardon-trump',
         caption: 'TK',
+        role: 'ai2html',
         articleUrl: 'https://www.nbcnews.com/politics/donald-trump/gop-candidates-stand-potential-trump-pardon-rcna90500'
       },
-      {
-        id: 'money-laundering',
-        title: 'Chinese money laundering operation',
-        category: 'graphics',
-        publicationId: 'nbc',
-        image: 'money-laundering',
-        caption: 'TK tkktktktktk',
-        articleUrl: 'https://www.nbcnews.com/investigations/marijuana-mexican-cartels-stunning-rise-chinese-money-launderers-rcna158030'
-      },
+
       // Games category
       {
         id: 'cme',
@@ -97,7 +121,8 @@ export const publications = [
         category: 'graphics',
         publicationId: 'nbc',
         image: 'cme',
-        caption: 'User interface design for interactive experiences',
+        caption: 'tktktk',
+        role: 'illustration',
         articleUrl: 'https://www.nbcnews.com/data-graphics/northern-lights-forecast-diagram-graphic-2024-rcna99053'
       },
       {
@@ -107,16 +132,28 @@ export const publications = [
         publicationId: 'nbc',
         image: 'dominion-docs',
         specialType: 'gif',
-        caption: 'Game environment creation and asset design',
+        caption: 'tktktk',
+        role: 'dev (js)',
         articleUrl: 'https://www.nbcnews.com/media/see-fox-news-tried-redact-dominion-defamation-case-rcna77481'
+      },
+            {
+        id: 'mini-truck',
+        title: 'Japanese mini-trucks',
+        category: 'illustration',
+        publicationId: 'nbc',
+        image: 'mini-truck',
+        caption: 'tktkt',
+        role: 'illustration',
+        articleUrl: 'https://www.nbcnews.com/business/autos/kei-trucks-are-gaining-popularity-us-small-size-low-prices-rcna156653'
       },
       {
         id: 'maternal-poverty',
-        title: 'Trigger law states have a lot of moms in poverty',
+        title: 'Maternal poverty in trigger law states',
         category: 'graphics',
         publicationId: 'nbc',
         image: 'maternal-poverty',
-        caption: 'Game environment creation and asset design',
+        caption: 'tktkt',
+        role: 'dev (d3)',
         articleUrl: 'https://www.nbcnews.com/data-graphics/maternal-poverty-levels-higher-abortion-trigger-law-states-rcna35788'
       },
       {
@@ -125,45 +162,39 @@ export const publications = [
         category: 'graphics',
         publicationId: 'nbc',
         image: 'investments',
-        caption: 'Game environment creation and asset design',
+        caption: 'TKTKT',
+        role: 'design, dev (d3)',
         articleUrl: 'https://www.nbcnews.com/business/economy/savings-simulator-money-beating-inflation-rcna92034'
       },
       {
-        id: 'mini-truck',
-        title: 'Japanese mini-trucks',
-        category: 'illustration',
-        publicationId: 'nbc',
-        image: 'mini-truck',
-        caption: 'Game environment creation and asset design',
-        articleUrl: 'https://www.nbcnews.com/business/autos/kei-trucks-are-gaining-popularity-us-small-size-low-prices-rcna156653'
-      },
-      {
         id: 'rockets',
-        title: 'Rockets',
+        title: 'New rockets',
         category: 'illustration',
         publicationId: 'nbc',
         image: 'rockets',
         caption: 'It’s not 3D but people liked it anyway.',
+        role: 'illustration',
         articleUrl: 'https://www.nbcnews.com/specials/failure-to-launch/index.html'
       },
       {
         id: 'jet',
-        title: 'Covid confession icons',
+        title: '‘Covid Confession’ icons',
         category: 'illustration',
         publicationId: 'nbc',
         image: 'covid-jet',
         caption: 'TK tktkktkt',
+        role: 'illustration',
         articleUrl: 'https://www.nbcnews.com/data-graphics/coronavirus-confessions-share-anonymous-stories-time-covid-19-rcna24133'
       },
-      {
-        id: 'dst',
-        title: 'Pro/con: Daylight Savings Time',
-        category: 'illustration',
-        publicationId: 'nbc',
-        image: 'dst',
-        caption: 'TK tktkktkt',
-        articleUrl: 'https://www.nbcnews.com/specials/permanent-daylight-saving-time-pros-cons/index.html'
-      },
+      // {
+      //   id: 'dst',
+      //   title: 'Pro/con: Daylight Savings Time',
+      //   category: 'illustration',
+      //   publicationId: 'nbc',
+      //   image: 'dst',
+      //   caption: 'TK tktkktkt',
+      //   articleUrl: 'https://www.nbcnews.com/specials/permanent-daylight-saving-time-pros-cons/index.html'
+      // },
       {
         id: 'pickleball',
         title: 'Pickleball explainer',
@@ -171,6 +202,7 @@ export const publications = [
         publicationId: 'nbc',
         image: 'pickleball',
         caption: 'TK tktkktkt',
+        role: 'illustation',
         articleUrl: 'https://www.nbcnews.com/data-graphics/pickleball-fastest-growing-sport-pandemic-rcna24620'
       },
       {
@@ -180,25 +212,27 @@ export const publications = [
         publicationId: 'nbc',
         image: 'senate',
         caption: 'TK tktkktkt',
+        role: 'design, dev (d3)',
         articleUrl: 'https://www.nbcnews.com/politics/2022-election/senate-what-if-2022-rcna50037'
       },
+      // {
+      //   id: 'biden-ai',
+      //   title: 'AI audio quiz',
+      //   category: 'games',
+      //   publicationId: 'nbc',
+      //   image: 'biden-ai',
+      //   caption: 'TK tktkktkt',
+      //   articleUrl: 'https://www.nbcnews.com/tech/can-tell-piece-audio-was-made-ai-rcna139769'
+      // },
       {
-        id: 'biden-ai',
-        title: 'AI audio quiz',
-        category: 'games',
+        id: 'abortion-laws',
+        title: 'Abortion law tracker',
+        category: 'graphic',
         publicationId: 'nbc',
-        image: 'biden-ai',
+        image: 'abortion-law-tracker',
+        role: 'design, dev (d3)',
         caption: 'TK tktkktkt',
-        articleUrl: 'https://www.nbcnews.com/tech/can-tell-piece-audio-was-made-ai-rcna139769'
-      },
-      {
-        id: 'road-270',
-        title: 'Road to 270',
-        category: 'games',
-        publicationId: 'nbc',
-        image: 'road-270',
-        caption: 'TK tktkktkt',
-        articleUrl: 'https://www.nbcnews.com/specials/road-to-270-electoral-college-interactive-map-2024-election'
+        articleUrl: 'https://www.nbcnews.com/data-graphics/abortion-state-tracking-trigger-laws-bans-restrictions-rcna36199'
       },
       {
         id: 'bitcoin',
@@ -207,24 +241,154 @@ export const publications = [
         publicationId: 'nbc',
         image: 'bitcoin',
         caption: 'TK tktkktkt',
+        role: 'design, dev (d3)',
         articleUrl: 'https://www.nbcnews.com/specials/bitcoin-investment-simulator-can-you-beat-the-market/index.html'
+      },
+      {
+        id: 'pyv',
+        title: 'Plan your vote',
+        category: 'graphic',
+        publicationId: 'nbc',
+        image: 'pyv',
+        caption: 'TK tktkktkt',
+        role: 'design, dev (js)',
+        articleUrl: 'https://www.nbcnews.com/specials/plan-your-vote-2022-elections'
       },
     ]
   },
-    {
+  {
     id: 'others',
     name: 'CNN & others',
     layout: 'image-grid',
     articles: [
-      // Graphics category
       {
-        id: 'spy-balloon',
-        title: 'Geometric Patterns',
+        id: 'dem-ideology',
+        title: 'Dems shifted left',
         category: 'graphics',
         publicationId: 'cnn-others',
-        image: 'spy-balloon',
-        caption: 'This <a href="https://www.nbcnews.com/politics/national-security/downed-chinese-balloon-was-200-feet-tall-us-military-says-rcna69371">grapiic</a> has enjoyed 1.5M views on Twitter.',
-        articleUrl: 'https://x.com/TomNamako/status/1622755810278359042'
+        specificPub: 'cnn',
+        image: 'sm_enten-dem-cand-ideology',
+        caption: 'TKTKTK',
+        role: 'ai2html',
+        articleUrl: 'https://www.cnn.com/2019/02/12/politics/2020-democratic-field-more-liberal-than-past-years/index.html'
+      },
+      {
+        id: 'debate',
+        title: 'Who qualified to debate?',
+        category: 'graphics',
+        publicationId: 'cnn-others',
+        specificPub: 'cnn',
+        image: 'debate-qualified-sm',
+        caption: 'TKTKTK',
+        role: 'design, dev (d3)',
+        articleUrl: 'https://www.cnn.com/2019/05/09/politics/democratic-primary-debates-tracking-qualifications-polling-fundraising/index.html'
+      },
+      {
+        id: 'trumpg20',
+        title: 'Trump at the G20',
+        category: 'graphics',
+        publicationId: 'cnn-others',
+        specificPub: 'cnn',
+        image: 'trump-putin-xi',
+        caption: 'TKTKTK',
+        role: 'photo illustration',
+        articleUrl: 'https://www.cnn.com/2019/06/26/politics/donald-trump-xi-jinping-vladimir-putin-g20-meetings/index.html'
+      },
+      {
+        id: 'cand-ages',
+        title: 'Age range of the candidates',
+        category: 'graphics',
+        publicationId: 'cnn-others',
+        specificPub: 'cnn',
+        image: 'pres-cand-age-sm',
+        caption: 'TKTKTK',
+        role: 'design, dev (d3)',
+        articleUrl: 'https://www.cnn.com/2019/03/23/politics/2020-presidential-race-generation-gap/index.html'
+      },
+      {
+        id: 'women-in-congress',
+        title: 'Women in Congress',
+        category: 'graphics',
+        publicationId: 'cnn-others',
+        specificPub: 'cnn',
+        image: 'women-in-congress-sm',
+        caption: 'TKTKTK',
+        role: 'ai2html',
+        articleUrl: 'https://www.cnn.com/2018/11/07/politics/history-making-night-for-women/index.html'
+      },
+      {
+        id: 'housing-first',
+        title: 'Housing first',
+        category: 'graphics',
+        publicationId: 'cnn-others',
+        specificPub: 'Urban Institute',
+        image: 'denver-hed-sm',
+        caption: 'TKTKTK',
+        articleUrl: 'https://www.urban.org/features/housing-first-breaks-homelessness-jail-cycle'
+      },
+      {
+        id: 'recruit',
+        title: 'Join NLC',
+        category: 'graphics',
+        publicationId: 'cnn-others',
+        specificPub: 'National League of Cities',
+        image: 'recruit',
+        caption: 'TKTKTK',
+        articleUrl: '/assets/pdfs/FINAL-recruiting-brochure.pdf'
+      },
+            {
+        id: 'cake',
+        title: '',
+        category: 'graphics',
+              publicationId: 'cnn-others',
+        specificPub: 'Personal project',
+        image: 'cake',
+        caption: 'TKTKTK',
+        role: 'illustration',
+        articleUrl: ''
+      },
+      {
+        id: 'impressions',
+        title: '',
+        category: 'graphics',
+                     publicationId: 'cnn-others',
+        specificPub: 'Personal project',
+        image: 'page-views',
+        caption: 'TKTKTK',
+        role: 'illustration',
+        articleUrl: ''
+      },
+      {
+        id: 'mask-chain',
+        title: '',
+        category: 'graphics',
+        publicationId: 'cnn-others',
+        specificPub: 'Personal project',
+        image: 'mask-chain',
+        caption: 'TKTKTK',
+        role: 'illustration',
+        articleUrl: ''
+      },
+      // {
+      //   id: 'money-stack',
+      //   title: '',
+      //   category: 'graphics',
+      //   publicationId: 'fun',
+      //   image: 'money-stack-100',
+      //   role: 'illustration',
+      //   caption: 'TKTKTK',
+      //   articleUrl: ''
+      // },
+      {
+        id: 'pood',
+        title: '',
+        category: 'graphics',
+             publicationId: 'cnn-others',
+        specificPub: 'Personal project',
+        image: 'pood',
+        caption: 'TKTKTK',
+        role: 'illustration',
+        articleUrl: ''
       },
     ]
   }

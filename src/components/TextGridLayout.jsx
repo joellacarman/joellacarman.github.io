@@ -1,3 +1,4 @@
+import './TextGridLayout.scss';
 export function TextGridLayout({ article }) {
   return (
     <div className="text-grid-layout">

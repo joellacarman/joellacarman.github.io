@@ -1,0 +1,31 @@
+@import '../_variables.scss';
+
+.nav {
+  display: flex;
+  justify-content: flex-start;
+  gap: 16px;
+  white-space: wrap;
+}
+
+.publication-name {
+  color: $color-text-secondary;
+  font-family: "League Mono";
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 1.5px;
+  padding: 2px;
+  text-transform: uppercase;
+}
+
+@media (max-width: 1125px){
+  .nav {
+    margin: -6px 0 8px 16px;
+  }
+}
+
+@media (max-width: 750px){
+    .nav {
+        display: none;
+    }
+}
+

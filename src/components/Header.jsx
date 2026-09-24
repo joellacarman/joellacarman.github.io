@@ -1,17 +1,42 @@
-export function Header({ onAboutClick, onResumeClick }) {
+import './Header.scss';
+import { Nav } from './Nav';
+
+
+export function Header({ publications, selectedPublication, onPublicationSelect }) {
+
   return (
     <header className="header">
-      <h1 className="header-name">
-        <span className="first-name">JoElla</span> 
-        <span className="last-name">Carman</span>
-      </h1>
+      
+        {/* <img src="../../public/assets/img/eye.svg" alt="" style={ { opacity: showIcon ? 1 : 0 }}/> */}
+        <h1 className="header-name">
+          JoElla <span>Carman</span>
+        </h1>
+        {/* <p className="header-desc">
+          TK statement here
+        </p> */}
+      
       <nav className="header-nav">
-        <button onClick={onAboutClick} className="header-link">
+            <nav className="nav">
+      {publications.map(pub => { 
+        if (pub.navExclude) return;     
+        return (
+          <div key={pub.id} className="publication-section">
+            <h2 
+              className="publication-name" 
+              style={{ cursor: 'pointer'}}
+              onClick={() => {
+                onPublicationSelect(pub.id);
+              }}
+            >
+              {pub.name}
+            </h2>
+          </div>
+        );
+      })}
+    </nav>
+        {/* <button onClick={onAboutClick} className="header-link">
           About
-        </button>
-        <button onClick={onResumeClick} className="header-link">
-          Resume
-        </button>
+        </button> */}
       </nav>
     </header>
   );

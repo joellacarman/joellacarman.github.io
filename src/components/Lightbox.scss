@@ -8,9 +8,9 @@
   bottom: 0;
   background: $color-overlay-dark;
   @include flex-center;
-  z-index: $z-lightbox;
+  z-index: 1000;
   animation: fadeIn $transition-fast;
-  padding: $spacing-xl;
+  
 }
 
 @keyframes fadeIn {
@@ -72,22 +72,15 @@
 
 .lightbox-info {
   color: $color-text-white;
-  margin-top: $spacing-lg;
+  
   text-align: center;
   max-width: 600px;
   margin-left: auto;
   margin-right: auto;
 
-  h3 {
-    margin: 0 0 $spacing-md 0;
-    font-size: $font-size-xl;
-  }
 }
 
 .lightbox-caption {
-  margin: 0 0 $spacing-lg 0;
-  font-size: $font-size-sm;
-  line-height: $line-height-relaxed;
   color: rgba($color-text-white, 0.9);
 }
 
@@ -95,10 +88,8 @@
   display: inline-block;
   color: $color-text-white;
   text-decoration: none;
-  font-weight: $font-weight-medium;
-  padding: $spacing-sm $spacing-lg;
+  
   border: 1px solid $color-button-border;
-  border-radius: $radius-sm;
   @include transition(all);
 
   &:hover {

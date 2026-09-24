@@ -1,0 +1,75 @@
+@import '../_variables.scss';
+.header {
+  align-items: baseline;
+  background: linear-gradient(to top, #515d36b3, transparent);
+  background-color: #515d36;
+  box-shadow: 0.6px 1.1px 1.1px hsl(0deg 0% 0% / 0.48);
+  display: flex;
+  justify-content: space-between;
+  padding: 0 $page-edge 0 calc($page-edge - 16px);
+  position: sticky;
+  opacity: 0.96;
+  max-width: $max-well;
+  top: 0;
+  z-index: 10;
+
+  &-name, &-nav {
+    position: relative;
+    top: 6px;
+  }
+
+  &-name {
+    color: $color-text-primary;
+    font-family: 'GregamTightOrigins';
+    font-size: 100px;
+    line-height: 1;
+    text-transform: lowercase;
+    white-space: nowrap;
+  }
+
+  &-nav {
+    display: flex;
+    font-family: "GregamTightOrigins";
+  }
+
+  &-link {
+    background: none;
+    border: none;
+    font-family: 'League Spartan';
+    font-size: 18px;
+    font-weight: 300;
+    color: $color-text-secondary;
+    cursor: pointer;
+    @include transition(opacity);
+    padding: 0;
+    text-transform: uppercase;
+
+    &:hover {
+      opacity: 0.6;
+    }
+  }
+
+  &-desc {
+    color: $color-text-secondary;
+    font-family: 'League Spartan';
+    font-size: 28px;
+  }
+}
+
+@media (max-width: 1125px){
+    .header {
+        display: block;
+    }
+}
+
+@media (max-width: 540px){
+    .header-name {
+        padding-bottom: 1.1rem;
+        line-height: 0.55;
+        white-space: wrap;
+
+        span {
+            padding-left: 1rem;
+        }
+    }
+}

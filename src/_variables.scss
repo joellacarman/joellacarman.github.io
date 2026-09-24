@@ -1,19 +1,16 @@
 // ===========================
 // Colors
 // ===========================
-$c-dusty-blue: #7D918F;
-$c-dusty-red: #C46D59;
-$c-mouse-beige: #EFEEE8;
-$c-golden: #C4A459;
-$c-space-brown: #2F2E29;
-$c-mixing-shadow: #39393940;
-$color-bg: $c-space-brown;
-$color-header-bg: #282620;
-$color-header-border: #282620;
-$color-nav-bg: #282620;
-$color-content-bg: rgba(197, 197, 197, 0.12);
-$color-text-primary: #ffffffed;
-$color-text-secondary: #ffffffcf;
+// $c-dusty-blue: #7D918F;
+// $c-dusty-red: #C46D59;
+// $c-mouse-beige: #EFEEE8;
+// $c-golden: #C4A459;
+// $c-space-brown: #2F2E29;
+$c-mixing-shadow: #00000029;//#dbd4ce29;
+$color-bg: #2d2f2a; //#F4EEE7;
+
+$color-text-primary: #ffffff;//#3087D9;
+$color-text-secondary: #ffffff;// #4A94D9;
 $color-text-tertiary: #ffffffd1;
 $color-text-light: #999;
 $color-text-white: #ffffff;
@@ -28,51 +25,6 @@ $color-hover-bg: rgba(0, 0, 0, 0.05);
 $color-button-primary: #333;
 $color-button-border: rgba(255, 255, 255, 0.5);
 
-// ===========================
-// Typography
-// ===========================
-$f-ideal: "Ideal Sans A", "Ideal Sans B";
-$f-idlewild: "Idlewild A", "Idlewild B";
-$f-sentinel: "Sentinel A", "Sentinel B";
-
-$font-size-xs: 0.75rem;
-$font-size-sm: 0.85rem;
-$font-size-base: 1rem;
-$font-size-lg: 1.1rem;
-$font-size-xl: 1.3rem;
-$font-size-2xl: 1.4rem;
-$font-size-3xl: 1.8rem;
-$font-size-4xl: 2rem;
-
-$line-height-tight: 1.2;
-$line-height-normal: 1.6;
-$line-height-relaxed: 1.8;
-
-$font-weight-normal: 400;
-$font-weight-medium: 500;
-$font-weight-semibold: 600;
-$font-weight-bold: 700;
-
-// ===========================
-// Spacing
-// ===========================
-$spacing-xs: 0.25rem;
-$spacing-sm: 0.5rem;
-$spacing-md: 1rem;
-$spacing-lg: 1.5rem;
-$spacing-xl: 2rem;
-$spacing-2xl: 2.5rem;
-$spacing-3xl: 3rem;
-$spacing-4xl: 4rem;
-
-$nav-width: 250px;
-
-// ===========================
-// Border Radius
-// ===========================
-$radius-sm: 4px;
-$radius-md: 8px;
-$radius-lg: 12px;
 
 // ===========================
 // Transitions
@@ -80,12 +32,13 @@ $radius-lg: 12px;
 $transition-fast: 0.2s ease;
 $transition-normal: 0.3s ease;
 
-// ===========================
-// Z-Index
-// ===========================
-$z-sticky: 10;
-$z-modal: 999;
-$z-lightbox: 1000;
+$max-well: 1800px;
+$page-edge: 80px;
+$sm-page-edge: 30px;
+
+
+$font-weight-medium: 600;
+
 
 // ===========================
 // Mixins

@@ -8,13 +8,11 @@
   bottom: 0;
   background: $color-overlay-light;
   @include flex-center;
-  z-index: $z-modal;
+  z-index: 100;
 }
 
 .modal-content {
   background: rgba(197, 197, 197, 0.88);
-  padding: $spacing-3xl;
-  border-radius: $radius-md;
   max-width: 600px;
   max-height: 80vh;
   overflow-y: auto;
@@ -22,19 +20,14 @@
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
 
   h2 {
-    margin: 0 0 $spacing-lg 0;
-    font-size: $font-size-3xl;
     color: $color-text-primary;
   }
 }
 
 .modal-close {
   position: absolute;
-  top: $spacing-lg;
-  right: $spacing-xl;
   background: none;
   border: none;
-  font-size: $font-size-4xl;
   cursor: pointer;
   color: $color-text-primary;
   padding: 0;
@@ -50,12 +43,6 @@
 
 .modal-body {
   color: $color-text-primary;
-  line-height: $line-height-relaxed;
-  font-size: $font-size-base;
-
-  p {
-    margin-bottom: $spacing-lg;
-  }
 
   a {
     color: $color-link;
@@ -66,10 +53,4 @@
     }
   }
 
-  h3 {
-    margin-top: $spacing-xl;
-    margin-bottom: $spacing-md;
-    font-size: $font-size-lg;
-    font-weight: $font-weight-semibold;
-  }
 }

@@ -7,7 +7,6 @@
 }
 
 body {
-  font-family: $f-ideal;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   background: $color-bg;
@@ -16,63 +15,6 @@ body {
 .app {
   display: flex;
   flex-direction: column;
-  height: 100vh;
-  padding: 0 6rem;
-}
-
-/* ===========================
-   Header Styles
-   =========================== */
-.header {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-
-  // background: $color-bg;
-  padding: 6rem 0;
-  // padding-left: calc($nav-width + $spacing-3xl);
-  // border-bottom: 1px solid $color-header-border;
-
-  max-width: 1800px;
-  margin: 0 auto;
-  width: 100%;
-
-  &-name {
-    font-family: $f-idlewild;
-    font-size: 49px;
-    font-weight: 800;
-    color: $color-text-primary;
-    line-height: 0.7;
-    margin: 0;
-    margin-left: calc($nav-width + $spacing-3xl);
-
-    .first-name {
-      border-bottom: 2px solid black;
-      margin-left: -1rem;
-      display: block;
-    }
-  }
-
-  &-nav {
-    display: flex;
-    gap: $spacing-xl;
-    font-family: $f-idlewild;
-  }
-
-  &-link {
-    background: none;
-    border: none;
-    font-size: 11px;
-    color: $color-text-secondary;
-    cursor: pointer;
-    @include transition(opacity);
-    font-weight: $font-weight-medium;
-    padding: 0;
-
-    &:hover {
-      opacity: 0.6;
-    }
-  }
 }
 
 /* ===========================
@@ -81,332 +23,48 @@ body {
 .main-content {
   display: flex;
   flex: 1;
-  overflow: hidden;
-
-  max-width: 1800px;
+  flex-direction: column;
+  max-width: $max-well;
   margin: 0 auto;
   width: 100%;
 }
 
-/* ===========================
-   Navigation Sidebar
-   =========================== */
-.nav {
-  width: $nav-width;
-  // background: $color-bg;
-  // border-right: 1px solid $color-header-border;
-  overflow-y: auto;
-  flex-shrink: 0;
-}
-
-.publication-section {
-  margin-bottom: $spacing-2xl;
-
-  &:last-child {
-    margin-bottom: 0;
-  }
-}
-
-.publication-name {
-  font-family: $f-idlewild;
-  font-size: 16px;
-  margin-bottom: 6px;
-  color: $color-text-secondary;
-  font-weight: 800;
-  // text-transform: uppercase;
-  // letter-spacing: 0.5px;
-}
-
-.article-list {
-  list-style: none;
-
-  &.capped {
-    text-transform: capitalize;
-  }
-
-  li {
-    padding: 2px 0;
-    cursor: pointer;
-    border-radius: $radius-sm;
-    font-family: $f-sentinel;
-    font-size: 16px;
-    @include transition(all);
-    color: $color-text-tertiary;
-
-    &:hover {
-      background: $color-hover-bg;
-    }
-
-    &.active {
-      background: $color-button-primary;
-      color: $color-text-white;
-    }
-  }
-}
-
-/* ===========================
-   Scrollable Content Area
-   =========================== */
-.scrollable-content {
-  flex: 1;
-  overflow-y: auto;
-  background: $c-mixing-shadow;
-  @include flex-column;
-
-  &::-webkit-scrollbar {
-    width: 8px;
-  }
-
-  &::-webkit-scrollbar-track {
-    background: transparent;
-  }
-
-  &::-webkit-scrollbar-thumb {
-    background: #ccc;
-    border-radius: $radius-sm;
-
-    &:hover {
-      background: #999;
-    }
-  }
-}
-
-.empty-state {
-  flex: 1;
-  @include flex-center;
-  color: $color-text-light;
-  font-size: $font-size-lg;
-}
-
-/* ===========================
-   Subheader
-   =========================== */
-.subheader {
-  background: $color-header-bg;
-  padding: $spacing-lg $spacing-3xl;
-  border-bottom: 1px solid $color-header-border;
-  position: sticky;
-  top: 0;
-  z-index: $z-sticky;
-
-  &-title {
-    margin: 0;
-    font-size: $font-size-lg;
-    color: $color-text-primary;
-    font-weight: $font-weight-medium;
-    text-transform: capitalize;
-  }
-}
-
-/* ===========================
-   Content Wrapper
-   =========================== */
-.content-wrapper {
-
-  padding: $spacing-3xl;
-  flex: 1;
-}
-
-/* ===========================
-   Text Grid Layout
-   =========================== */
-.text-grid-layout {
-  @include flex-column;
-  gap: $spacing-3xl;
-}
-
-.article-row {
-  display: grid;
-  grid-template-columns: 2fr 1fr;
-  gap: $spacing-xl;
-  align-items: stretch;
-}
-
-.article-image {
-  overflow: hidden;
-
-  img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-  }
-}
-
-.article-text {
-  padding: $spacing-lg;
-  background: #ffffff08;
-  
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-
-  h3 {
-    margin: 0 0 6px 0;
-    font-family: $f-sentinel;
-    font-size: 21px;
-    font-weight: 600;
-    line-height: 1;
-    color: $color-text-primary;
-  }
-
-  time {
-    font-family: $f-idlewild;
-    font-size: 9px;
-    font-weight: 400;
-    color: $color-text-tertiary;
-    margin-bottom: 20px;
-  }
-
-  p {
-    font-family: $f-sentinel;
-    margin: 0;
-    line-height: 1.3;
-    color: $color-text-secondary;
-    font-size: 16px;
-  }
-}
-
-/* ===========================
-   Article Section Headers
-   =========================== */
-.article-section {
-  margin-bottom: $spacing-3xl;
-}
-
-.article-section-title {
-  font-size: $font-size-2xl;
-  font-weight: $font-weight-semibold;
-  color: $color-text-primary;
-  margin-bottom: $spacing-lg;
-  border-bottom: 2px solid $color-header-border;
-  padding-bottom: $spacing-md;
-}
-
-.single-article-wrapper {
-  padding: 0;
-}
-
-/* ===========================
-   Image Grid Layout
-   =========================== */
-.image-grid-container {
-  @include flex-column;
-}
-
-.category-section {
-  margin-bottom: $spacing-3xl;
-}
-
-.category-header {
-  font-family: $f-idlewild;
-  font-size: 14px;
-  font-weight: 400;
-  color: $color-text-primary;
-  margin: 0 0 $spacing-xl 0;
-  text-transform: capitalize;
-  border-bottom: 2px solid $color-header-border;
-  padding-bottom: $spacing-md;
-}
-
-.image-grid-layout {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: $spacing-xl;
-}
-
-.image-card {
-  cursor: pointer;
-  position: relative;
-  overflow: hidden;
-  // border-radius: $radius-md;
-  background: $color-border-divider;
-
-  img {
-    width: 100%;
-    height: auto;
-    
-    @include transition(transform);
-    display: block;
-
-    &:hover {
-      transform: scale(1.05);
-    }
-  }
-}
-
-.image-overlay {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  background: linear-gradient(to top, rgb(165 162 157 / 70%), transparent);
+.type-credit {
   color: $color-text-white;
-  padding: 3rem 1rem 1rem;
-  transform: translateY(100%);
-  @include transition(transform);
-
-  p {
-    margin: 0;
-    font-size: $font-size-sm;
-  }
+  font-family: "League Mono";
+  font-weight: 400;
+  font-size: 10px;
+  opacity: 0.8;
+  padding: 8px;
+  text-align: center;
 }
 
-.image-card:hover .image-overlay {
-  transform: translateY(0);
-}
 
 /* ===========================
    Responsive
    =========================== */
 @include respond-to('md') {
-  .app {
-    flex-direction: column;
-  }
+  // .app {
+  //   flex-direction: column;
+  // }
 
-  .header {
-    flex-direction: column;
-    gap: $spacing-lg;
-    text-align: center;
-  }
+  // .header {
+  //   flex-direction: column;
+  //   text-align: center;
+  // }
 
-  .main-content {
-    flex-direction: column;
-  }
+  // .main-content {
+  //   flex-direction: column;
+  // }
 
-  .nav {
-    width: 100%;
-    max-height: 200px;
-    border-right: none;
-    border-bottom: 1px solid $color-header-border;
-    overflow-x: auto;
-    overflow-y: hidden;
-    display: flex;
-  }
+  // .nav {
+  //   width: 100%;
+  //   max-height: 200px;
+  //   border-right: none;
+  //   overflow-x: auto;
+  //   overflow-y: hidden;
+  //   display: flex;
+  // }
 
-  .publication-section {
-    margin-right: $spacing-xl;
-    flex-shrink: 0;
-  }
 
-  .content-wrapper {
-    padding: $spacing-lg;
-  }
-
-  .article-row {
-    grid-template-columns: 1fr;
-  }
-
-  .image-grid-layout {
-    grid-template-columns: repeat(2, 1fr);
-    gap: $spacing-lg;
-  }
-
-  .subheader {
-    padding: $spacing-lg $spacing-xl;
-
-    &-title {
-      font-size: $font-size-sm;
-    }
-  }
 }

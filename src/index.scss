@@ -1,4 +1,5 @@
 @import './_variables.scss';
+@import './_fonts.scss';
 
 :root {
   color-scheme: light dark;
@@ -17,10 +18,8 @@ a {
 }
 
 button {
-  border-radius: $radius-md;
   border: 1px solid transparent;
   padding: 0.6em 1.2em;
-  font-size: $font-size-base;
   font-weight: $font-weight-medium;
   font-family: inherit;
   background-color: #1a1a1a;
