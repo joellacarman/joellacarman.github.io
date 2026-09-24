@@ -10,7 +10,7 @@
   flex: 1;
   overflow-y: auto;
   background: $c-mixing-shadow;
-  padding: 30px $page-edge $page-edge;
+  padding: 4px $page-edge $page-edge;
   @include flex-column;
 
   &::-webkit-scrollbar {
@@ -38,6 +38,9 @@
 
   @media (max-width: 510px){
     .scrollable-content {
-      padding: $sm-page-edge;
+      padding: 0;
+      padding-top: 12px;
+      margin: 0 auto;
+      width: 95%;
     }
   }

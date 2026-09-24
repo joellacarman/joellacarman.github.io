@@ -13,6 +13,15 @@
   top: 0;
   z-index: 10;
 
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  
+  /* Forces the layout engine to prioritize geometric precision over rendering speed */
+  text-rendering: optimizeLegibility;
+  
+  /* Stops browsers from auto-adjusting weights or missing font variants */
+  font-synthesis: none; 
+
   &-name, &-nav {
     position: relative;
     top: 6px;
@@ -63,13 +72,27 @@
 }
 
 @media (max-width: 540px){
-    .header-name {
-        padding-bottom: 1.1rem;
-        line-height: 0.55;
-        white-space: wrap;
+
+    .header {
+        display: flex;
+        justify-content: center;
+        margin: 0 auto;
+        padding: 0;
+        width: 100%;
+
+        &-name {
+            padding-bottom: 1.1rem;
+            line-height: 0.55;
+            white-space: wrap;
+
+            span {
+                padding-left: 1rem;
+            }
+        }
 
         span {
-            padding-left: 1rem;
+            display: block;
         }
     }
+
 }

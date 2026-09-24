@@ -117,7 +117,7 @@ export const publications = [
       // Games category
       {
         id: 'cme',
-        title: 'Coronal Mass Ejection',
+        title: 'Coronal mass ejection',
         category: 'graphics',
         publicationId: 'nbc',
         image: 'cme',
@@ -158,7 +158,7 @@ export const publications = [
       },
       {
         id: 'savings',
-        title: 'Your savings on inflation',
+        title: 'Inflation & your savings',
         category: 'graphics',
         publicationId: 'nbc',
         image: 'investments',
