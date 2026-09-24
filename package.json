@@ -1,12 +1,15 @@
 {
-  "name": "portfolio",
+  "homepage": "https://joellacarman.github.io",
+  "name": "JoElla Carman",
   "private": true,
   "version": "0.0.1",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "predeploy": "npm run build",
+    "deploy": "gh-pages -d dist -b master"
   },
   "dependencies": {
     "react": "^18.2.0",
