@@ -21,16 +21,23 @@ export function ImageGridLayout({ articles, publicationRefs, publication }) {
               <div 
                 key={article.id}
                 className={article.articleUrl ? "image-card link" : "image-card no-link"}
-                // onClick={() => setSelectedImage({
-                //   image: article.image || '',
-                //   title: article.title,
-                //   caption: article.caption,
-                //   articleUrl: article.articleUrl
-                // })}
               >
                 <img src={`/assets/img/${article.publicationId}/${article.image}.${filetype}`} alt={article.title} />
                 {article.articleUrl && (
-                  <a href={article.articleUrl} target="_blank"><div className="image-overlay">read it</div></a>
+                  <div className="image-overlay">
+                    <a href={article.articleUrl} target="_blank">read it</a>
+                    { article.content != '' && (
+                       <span
+                        onClick={() => setSelectedImage({
+                          image: article.image || '',
+                          title: article.title,
+                          caption: article.caption,
+                          articleUrl: article.articleUrl,
+                          publication: article.publicationId
+                        })}
+                      >read about it</span>
+                    )} 
+                  </div>
                 )}
                 
                 <div className="article-label">
@@ -56,6 +63,7 @@ export function ImageGridLayout({ articles, publicationRefs, publication }) {
           title={selectedImage.title}
           caption={selectedImage.caption}
           articleUrl={selectedImage.articleUrl}
+          publication={selectedImage.publication}
           onClose={() => setSelectedImage(null)}
         />
       )}

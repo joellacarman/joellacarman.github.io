@@ -38,7 +38,7 @@
 
   &-nav {
     display: flex;
-    font-family: "GregamTightOrigins";
+    font-family: "League Mono";
   }
 
   &-link {
@@ -64,6 +64,39 @@
     font-size: 28px;
   }
 }
+
+
+.nav {
+  display: flex;
+  justify-content: flex-start;
+  gap: 16px;
+  white-space: wrap;
+}
+
+.publication-name {
+  color: $color-text-secondary;
+  cursor: pointer;
+  font-family: "League Mono";
+  font-size: 14px;
+  letter-spacing: 1.5px;
+  padding: 2px;
+  text-transform: uppercase;
+}
+
+
+@media (max-width: 1125px){
+  .nav {
+    margin: -6px 0 8px 16px;
+  }
+}
+
+@media (max-width: 750px){
+    .nav {
+        display: none;
+    }
+}
+
+
 
 @media (max-width: 1125px){
     .header {

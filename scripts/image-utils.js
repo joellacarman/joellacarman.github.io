@@ -3,7 +3,7 @@ import fs from 'fs';
 import path from 'path';
 import sharp from 'sharp';
 
-const INPUT_DIR = '../large-files/mindless'; // Change this to the directory containing your images
+const INPUT_DIR = '../large-files/nbc/mindless'; // Change this to the directory containing your images
 const OUTPUT_DIR = '../public/assets/img/fun'; // Change this to the directory where you want to save the converted images
 const WIDTH = 700; // Desired width for the output images
 

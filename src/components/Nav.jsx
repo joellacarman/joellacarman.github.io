@@ -9,7 +9,7 @@ export function Nav({ publications, onPublicationSelect }) {
           <div key={pub.id} className="publication-section">
             <h2 
               className="publication-name" 
-              style={{ cursor: 'pointer'}}
+              // style={{ cursor: 'pointer'}}
               onClick={() => {
                 onPublicationSelect(pub.id);
               }}

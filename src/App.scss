@@ -26,7 +26,25 @@ body {
   flex-direction: column;
   max-width: $max-well;
   margin: 0 auto;
+  opacity: 1;
   width: 100%;
+
+  h1, nav, img {
+    opacity: 1;
+    transition: opacity 1s ease-in-out;
+  }
+  
+  .header {
+    height: var(--target-height);
+    transition: height 40s ease-in-out;
+  }
+
+  &.pre-font {
+    h1, nav, img {
+      opacity: 0;
+    }
+
+  }
 }
 
 .type-credit {

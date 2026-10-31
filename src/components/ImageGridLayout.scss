@@ -72,9 +72,9 @@
 
 .article-title {
   color: $color-text-secondary;
-  font-family: "Fanwood Text";
+  font-family: "Alegreya";
   font-size: 26px;
-  font-weight: 600;
+  font-weight: 700;
   line-height: 0.8;
   margin: 4px 0;
 }
@@ -93,21 +93,26 @@
 
 .image-overlay {
   align-items: center;
-  color: #181917;
+  color: #ffffff;
   display: flex;
   justify-content: center;
   font-family: "GregamTightOrigins";
-  font-size: 80px;
+  font-size: 50px;
+  gap: 16px;
   position: absolute;
   bottom: 10px;
   left: 0;
   right: 0;
-  background: linear-gradient(to top, rgba(248, 235, 174, 0.7), transparent);
+//   background: linear-gradient(to top, rgba(248, 235, 174, 0.7), transparent);
   opacity: 0.9;
   height: 100%;
   margin-bottom: 20px;
   transform: translateY(110%);
   @include transition(transform);
+
+  a, a:hover, a:visited {
+    color: #ffffff;
+  }
 
   p {
     margin: 0;
@@ -115,7 +120,7 @@
 }
 
 .image-card:hover .image-overlay {
-  background-color: #3c500d;
+  background-color: #232323;
   transform: translateY(0);
 }
 
