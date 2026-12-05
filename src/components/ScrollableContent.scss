@@ -2,15 +2,14 @@
 
 .content-wrapper {
   flex: 1;
-  padding: 2px;
+  padding: 10px 2px;
 }
 
 .scrollable-content {
   background-color: $color-bg;
   flex: 1;
   overflow-y: auto;
-  background: $c-mixing-shadow;
-  padding: 4px $page-edge $page-edge;
+  padding: 20px $page-edge $page-edge;
   @include flex-column;
 
   &::-webkit-scrollbar {

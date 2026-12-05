@@ -6,8 +6,9 @@
 
 .image-grid-layout {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-    gap: 2px;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 20px;
+    row-gap: 20px;
 }
 
 .image-card {
@@ -119,9 +120,9 @@
   }
 }
 
-.image-card:hover .image-overlay {
-  background-color: #232323;
-  transform: translateY(0);
+.image-card:hover {
+  opacity: 0.5;
+  transition: opacity 0.3s ease-in-out;
 }
 
 @media (max-width: 750px){

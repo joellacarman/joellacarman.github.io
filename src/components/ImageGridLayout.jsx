@@ -23,7 +23,7 @@ export function ImageGridLayout({ articles, publicationRefs, publication }) {
                 className={article.articleUrl ? "image-card link" : "image-card no-link"}
               >
                 <img src={`/assets/img/${article.publicationId}/${article.image}.${filetype}`} alt={article.title} />
-                {article.articleUrl && (
+                {/* {article.articleUrl && (
                   <div className="image-overlay">
                     <a href={article.articleUrl} target="_blank">read it</a>
                     { article.content != '' && (
@@ -38,18 +38,18 @@ export function ImageGridLayout({ articles, publicationRefs, publication }) {
                       >read about it</span>
                     )} 
                   </div>
-                )}
+                )} */}
                 
                 <div className="article-label">
                   <p className="article-title">{article.title}</p>
-                  <p className="article-role">
+                  {/* <p className="article-role">
                     { publication === 'others' ? ( 
                       <span className="pub-title">{article.specificPub}</span> 
                     ) : ( 
                       <span className="pub-title">{publication}</span> 
                     )}
                     <span>{article.role}</span>
-                  </p>
+                  </p> */}
                 </div>
               </div>
             )

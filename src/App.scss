@@ -34,11 +34,6 @@ body {
     transition: opacity 1s ease-in-out;
   }
   
-  .header {
-    height: var(--target-height);
-    transition: height 40s ease-in-out;
-  }
-
   &.pre-font {
     h1, nav, img {
       opacity: 0;
