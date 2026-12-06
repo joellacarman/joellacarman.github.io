@@ -12,15 +12,16 @@
 }
 
 .image-card {
+
   cursor: pointer;
+  background-color: #3d3f39;
+  border-radius: 2px;
   box-shadow: 1.0px 2.1px 2.1px hsl(0deg 0% 0% / 0.47);
+  display: flex;
+  flex-direction: column;
+  padding: 4px;
   position: relative;
   overflow: hidden;
-//   flex: 1 1 320px;
-  border-radius: 2px;
-
-  display: flex;
-    flex-direction: column;
 
   &.no-link {
     cursor: unset;
@@ -47,8 +48,7 @@
 }
 
 .article-label {
-    background-color: #3b3d36;
-    padding: 4px 8px;
+    padding: 4px 8px 4px 0;
     position: relative;
 
     display: flex;
@@ -74,7 +74,7 @@
 .article-title {
   color: $color-text-secondary;
   font-family: "Alegreya";
-  font-size: 26px;
+  font-size: 21px;
   font-weight: 700;
   line-height: 0.8;
   margin: 4px 0;
@@ -92,36 +92,8 @@
   text-transform: uppercase;
 }
 
-.image-overlay {
-  align-items: center;
-  color: #ffffff;
-  display: flex;
-  justify-content: center;
-  font-family: "GregamTightOrigins";
-  font-size: 50px;
-  gap: 16px;
-  position: absolute;
-  bottom: 10px;
-  left: 0;
-  right: 0;
-//   background: linear-gradient(to top, rgba(248, 235, 174, 0.7), transparent);
-  opacity: 0.9;
-  height: 100%;
-  margin-bottom: 20px;
-  transform: translateY(110%);
-  @include transition(transform);
-
-  a, a:hover, a:visited {
-    color: #ffffff;
-  }
-
-  p {
-    margin: 0;
-  }
-}
-
 .image-card:hover {
-  opacity: 0.5;
+  opacity: 0.6;
   transition: opacity 0.3s ease-in-out;
 }
 

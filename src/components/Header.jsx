@@ -40,6 +40,8 @@ const words = [
   },
 ];
 
+const openerReturnScrollBuffer = 120;
+
 export function Header({ publications, isFontListLoaded, onPublicationSelect }) {
   const headerRef = useRef(null);
   const headerNameRef = useRef(null);
@@ -52,6 +54,8 @@ export function Header({ publications, isFontListLoaded, onPublicationSelect }) 
   const wordScatterStartedRef = useRef(false);
   const returnNameToOpenerRef = useRef(false);
   const hasScrolledRef = useRef(false);
+  const topScrollAccumulatorRef = useRef(0);
+  const lastTouchYRef = useRef(null);
   const contentTransitionInProgressRef = useRef(false);
   const lockedScrollPositionRef = useRef(null);
   const { setHeaderHeight } = useHeader();
@@ -123,18 +127,6 @@ export function Header({ publications, isFontListLoaded, onPublicationSelect }) 
   }, [hasScrolled, showOpenerName]);
 
   useEffect(() => {
-    if (!hasScrolled || showSiteHeader) return undefined;
-
-    const handleResize = () => {
-      const transform = getNameTransform();
-      if (transform) setNameTransform(transform);
-    };
-
-    window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
-  }, [hasScrolled, showSiteHeader]);
-
-  useEffect(() => {
     if (!isFontListLoaded) return undefined;
 
     const finishContentTransition = () => {
@@ -170,8 +162,10 @@ export function Header({ publications, isFontListLoaded, onPublicationSelect }) 
       }
 
       if (window.scrollY <= 1) {
-        if (!hasScrolledRef.current) return;
+        if (!hasScrolledRef.current
+          || topScrollAccumulatorRef.current < openerReturnScrollBuffer) return;
 
+        topScrollAccumulatorRef.current = 0;
         window.clearTimeout(scrollTransitionTimeoutRef.current);
         window.clearTimeout(contentTransitionTimeoutRef.current);
         window.cancelAnimationFrame(wordScatterFrameRef.current);
@@ -189,6 +183,7 @@ export function Header({ publications, isFontListLoaded, onPublicationSelect }) 
         return;
       }
 
+      topScrollAccumulatorRef.current = 0;
       if (hasScrolledRef.current) return;
 
       window.cancelAnimationFrame(returnNameFrameRef.current);
@@ -200,10 +195,6 @@ export function Header({ publications, isFontListLoaded, onPublicationSelect }) 
       wordScatterStartedRef.current = true;
       setLayoutSettled(true);
       setNameEntranceComplete(true);
-      const transform = getNameTransform(openerNameRef.current);
-      if (transform) {
-        setNameTransform(transform);
-      }
 
       hasScrolledRef.current = true;
       setHasScrolled(true);
@@ -227,7 +218,7 @@ export function Header({ publications, isFontListLoaded, onPublicationSelect }) 
       scrollTransitionTimeoutRef.current = window.setTimeout(() => {
         setShowSiteHeader(true);
         
-      }, 750);
+      }, 100);
       contentTransitionTimeoutRef.current = window.setTimeout(() => {
         finishContentTransition();
         setShowOpenerName(false);
@@ -235,10 +226,59 @@ export function Header({ publications, isFontListLoaded, onPublicationSelect }) 
       }, 1150);
     };
 
+    const handleTopWheel = (event) => {
+      if (!hasScrolledRef.current || window.scrollY > 1) return;
+      if (event.deltaY >= 0) {
+        topScrollAccumulatorRef.current = 0;
+        return;
+      }
+
+      const deltaMultiplier = event.deltaMode === WheelEvent.DOM_DELTA_LINE
+        ? 16
+        : event.deltaMode === WheelEvent.DOM_DELTA_PAGE
+          ? window.innerHeight
+          : 1;
+      topScrollAccumulatorRef.current += Math.abs(event.deltaY) * deltaMultiplier;
+
+      if (topScrollAccumulatorRef.current >= openerReturnScrollBuffer) {
+        handleScroll();
+      }
+    };
+
+    const handleTouchStart = (event) => {
+      lastTouchYRef.current = event.touches[0]?.clientY ?? null;
+    };
+
+    const handleTopTouchMove = (event) => {
+      const currentY = event.touches[0]?.clientY;
+      const previousY = lastTouchYRef.current;
+      lastTouchYRef.current = currentY ?? null;
+
+      if (!hasScrolledRef.current || window.scrollY > 1 || currentY === undefined
+        || previousY === null) return;
+
+      const deltaY = currentY - previousY;
+      if (deltaY <= 0) {
+        topScrollAccumulatorRef.current = 0;
+        return;
+      }
+
+      topScrollAccumulatorRef.current += deltaY;
+      if (topScrollAccumulatorRef.current >= openerReturnScrollBuffer) {
+        handleScroll();
+      }
+    };
+
     window.addEventListener('scroll', handleScroll, { passive: true });
+    window.addEventListener('wheel', handleTopWheel, { passive: true });
+    window.addEventListener('touchstart', handleTouchStart, { passive: true });
+    window.addEventListener('touchmove', handleTopTouchMove, { passive: true });
     handleScroll();
     return () => {
       window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('wheel', handleTopWheel);
+      window.removeEventListener('touchstart', handleTouchStart);
+      window.removeEventListener('touchmove', handleTopTouchMove);
       window.clearTimeout(scrollTransitionTimeoutRef.current);
       window.clearTimeout(contentTransitionTimeoutRef.current);
       window.cancelAnimationFrame(wordScatterFrameRef.current);

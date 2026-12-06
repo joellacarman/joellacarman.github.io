@@ -1,70 +1,54 @@
 import { useState } from 'react';
 import { Lightbox } from './Lightbox';
 import './ImageGridLayout.scss';
-export function ImageGridLayout({ articles, publicationRefs, publication }) {
-  const [selectedImage, setSelectedImage] = useState(null);
-  
+
+export function ImageGridLayout({ articles }) {
+  const [selectedIndex, setSelectedIndex] = useState(null);
+  const selectedArticle = selectedIndex === null ? null : articles[selectedIndex];
+
   return (
     <>
-      <div 
-        className="image-grid-container"
-        ref={el => {
-          if (publicationRefs) {
-            publicationRefs.current[publication] = el;
-          }
-        }}
-      >
+      <div className="image-grid-container">
         <div className="image-grid-layout">
-          {articles.map(article => {
-            const filetype = article.specialType === undefined ? 'webp' : article.specialType
+          {articles.map((article, index) => {
+            const filetype = article.specialType ?? 'webp';
+            const storyTitle = article.title || article.specificPub || 'Project';
+
             return (
-              <div 
+              <div
                 key={article.id}
-                className={article.articleUrl ? "image-card link" : "image-card no-link"}
+                className="image-card"
+                role="button"
+                tabIndex={0}
+                aria-label={`Open ${storyTitle} details`}
+                data-publication-start={article.navPublicationId ?? undefined}
+                onClick={() => setSelectedIndex(index)}
+                onKeyDown={(event) => {
+                  if (event.key === 'Enter' || event.key === ' ') {
+                    event.preventDefault();
+                    setSelectedIndex(index);
+                  }
+                }}
               >
-                <img src={`/assets/img/${article.publicationId}/${article.image}.${filetype}`} alt={article.title} />
-                {/* {article.articleUrl && (
-                  <div className="image-overlay">
-                    <a href={article.articleUrl} target="_blank">read it</a>
-                    { article.content != '' && (
-                       <span
-                        onClick={() => setSelectedImage({
-                          image: article.image || '',
-                          title: article.title,
-                          caption: article.caption,
-                          articleUrl: article.articleUrl,
-                          publication: article.publicationId
-                        })}
-                      >read about it</span>
-                    )} 
-                  </div>
-                )} */}
-                
+                <img
+                  src={`/assets/img/${article.publicationId}/${article.image}.${filetype}`}
+                  alt={storyTitle}
+                />
                 <div className="article-label">
                   <p className="article-title">{article.title}</p>
-                  {/* <p className="article-role">
-                    { publication === 'others' ? ( 
-                      <span className="pub-title">{article.specificPub}</span> 
-                    ) : ( 
-                      <span className="pub-title">{publication}</span> 
-                    )}
-                    <span>{article.role}</span>
-                  </p> */}
                 </div>
               </div>
-            )
+            );
           })}
         </div>
       </div>
-      {selectedImage && (
+      {selectedArticle && (
         <Lightbox
-          isOpen={!!selectedImage}
-          imageSrc={selectedImage.image}
-          title={selectedImage.title}
-          caption={selectedImage.caption}
-          articleUrl={selectedImage.articleUrl}
-          publication={selectedImage.publication}
-          onClose={() => setSelectedImage(null)}
+          article={selectedArticle}
+          articleIndex={selectedIndex}
+          articles={articles}
+          onNavigate={setSelectedIndex}
+          onClose={() => setSelectedIndex(null)}
         />
       )}
     </>

@@ -2,8 +2,8 @@
 
 .header {
   align-items: baseline;
-  background: linear-gradient(to top, #515d36b3, transparent);
-  background-color: #5D7A19;
+  // background: linear-gradient(to top, #515d36b3, transparent);
+  background-color: #000000;
   box-shadow: 0.6px 1.1px 1.1px hsl(0deg 0% 0% / 0.48);
   display: flex;
   justify-content: space-between;
@@ -31,12 +31,16 @@
     .nav {
       opacity: 1;
     }
+
+    .header-name {
+      opacity: 1;
+    }
   }
 
   &-name {
     color: $color-text-primary;
     font-family: 'GregamTightOrigins';
-    font-size: 100px;
+    font-size: 70px;
     line-height: 1;
     position: relative;
     text-transform: lowercase;
@@ -84,11 +88,14 @@
   &::before {
     background-color: #0c0c0c;
     content: '';
-    inset: 0;
+    height: 100%;
+    left: 0;
     opacity: 1;
     pointer-events: none;
     position: absolute;
-    transition: opacity 0.55s ease;
+    top: 0;
+    transition: height 0.55s ease;
+    width: 100%;
     z-index: 0;
   }
 
@@ -198,22 +205,21 @@
 
   &--scrolling {
     &::before {
-      background-color: #5d7a19;
+      height: 0;
     }
 
     .header-opener__words,
-    .header-opener__portfolio,
-    .header-opener__scroll {
+    .header-opener__name,
+    .header-opener__portfolio {
       opacity: 0;
       transition: opacity 0.45s ease;
     }
-  }
 
-  &--header-visible {
-    &::before {
-      opacity: 0;
+    .header-opener__scroll {
+      display: none;
     }
   }
+
 }
 
 .header-opener__stage--settled {

@@ -1,31 +1,122 @@
+import { useEffect, useRef } from 'react';
 import './Lightbox.scss';
 import { useHeader } from '../context/HeaderContext';
-export function Lightbox({ isOpen, imageSrc, title, caption, articleUrl, onClose, publication }) {
-  if (!isOpen) return null;
-  const { headerHeight } = useHeader();
 
+export function Lightbox({ article, articleIndex, articles, onNavigate, onClose }) {
+  const { headerHeight } = useHeader();
+  const overlayRef = useRef(null);
+  const images = [
+    ...(article.image
+      ? [{
+        src: `/assets/img/${article.publicationId}/${article.image}.${article.specialType ?? 'webp'}`,
+        alt: article.title || 'Project image',
+      }]
+      : []),
+    ...(article.detailImgs ?? []).map((image) => ({
+      src: `/assets/img/${article.publicationId}/${image}`,
+      alt: article.title || 'Project detail image',
+    })),
+  ];
+  const paragraphs = Array.isArray(article.content)
+    ? article.content
+    : article.content
+      ? [article.content]
+      : [];
+
+  useEffect(() => {
+    const root = document.documentElement;
+    const body = document.body;
+    const previousRootOverflow = root.style.overflow;
+    const previousBodyOverflow = body.style.overflow;
+
+    root.style.overflow = 'hidden';
+    body.style.overflow = 'hidden';
+
+    return () => {
+      root.style.overflow = previousRootOverflow;
+      body.style.overflow = previousBodyOverflow;
+    };
+  }, []);
+
+  useEffect(() => {
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        onClose();
+      } else if (event.key === 'ArrowRight') {
+        onNavigate((articleIndex + 1) % articles.length);
+      } else if (event.key === 'ArrowLeft') {
+        onNavigate((articleIndex - 1 + articles.length) % articles.length);
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [articleIndex, articles.length, onClose, onNavigate]);
+
+  useEffect(() => {
+    overlayRef.current?.scrollTo(0, 0);
+  }, [article.id]);
 
   return (
-    <div 
-      className="lightbox-overlay" 
+    <div
+      ref={overlayRef}
+      className="lightbox-overlay"
       onClick={onClose}
-      style={{ top: `${headerHeight}px` }}
+
     >
-      <div className="lightbox-content" onClick={e => e.stopPropagation()}>
-        <button className="lightbox-close" onClick={onClose}>×</button>
-        <img src={`/assets/img/${publication}/${imageSrc}.webp`}  alt={title} />
-        <div className="lightbox-info">
-          <h3>{title}</h3>
-          {caption && (
-            <p className="lightbox-caption">{caption}</p>
-          )}
-          {articleUrl && (
-            <a href={articleUrl} target="_blank" rel="noopener noreferrer" className="lightbox-link">
-              View full article →
-            </a>
-          )}
+      <section
+        className="lightbox-content"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="lightbox-title"
+        onClick={(event) => event.stopPropagation()}
+      >
+        <button className="lightbox-close" onClick={onClose} aria-label="Close story details">
+          ×
+        </button>
+        <div className="lightbox-gallery">
+          {images.map((image) => (
+            <img key={image.src} src={image.src} alt={image.alt} />
+          ))}
         </div>
-      </div>
+        <div className="lightbox-info">
+          <div className="lightbox-story-heading">
+            <h2 id="lightbox-title">{article.title || article.specificPub || 'Project'}</h2>
+            {article.role && <p className="lightbox-role">{article.role}</p>}
+            {article.articleUrl && (
+              <a
+                href={article.articleUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="lightbox-link"
+              >
+                Read the story
+              </a>
+            )}
+          </div>
+          <div className="lightbox-writeup">
+            {paragraphs.map((paragraph, index) => (
+              <p key={`${article.id}-paragraph-${index}`}>{paragraph}</p>
+            ))}
+          </div>
+        </div>
+        <nav className="lightbox-navigation" aria-label="Browse stories">
+          <button
+            type="button"
+            onClick={() => onNavigate((articleIndex - 1 + articles.length) % articles.length)}
+            aria-label="Previous story"
+          >
+            ←
+          </button>
+          <button
+            type="button"
+            onClick={() => onNavigate((articleIndex + 1) % articles.length)}
+            aria-label="Next story"
+          >
+            →
+          </button>
+        </nav>
+      </section>
     </div>
   );
 }
