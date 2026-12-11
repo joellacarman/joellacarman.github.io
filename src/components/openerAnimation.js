@@ -26,11 +26,13 @@ export const OPENER_CONFIG = {
   hitRow: 'auto',
 
   drop: {
-    topY: -200,       // px: height the words fall from. Keep it above the top edge so they enter from off-screen
-    gravity: 2000,    // px/s^2. Higher = faster, snappier fall
+    topY: 100,       // px: height the words fall from. Keep it above the top edge so they enter from off-screen
+    gravity: 600,    // px/s^2. Higher = faster, snappier fall
     restitution: 0.1, // 0 = dead thud, 0.4 = lively, 0.7 = rubber ball
     bounces: 0,       // rebounds simulated
     stagger: 0.3,     // seconds between each word being released
+    fadeStart: 0.79,  // fraction of the fall (0 = release point, 1 = landing) where the fade begins
+    fadeEnd: 0.8,     // fraction where the word is fully visible
   },
 
   hit: {
@@ -130,6 +132,7 @@ export const playOpener = ({ wordEls, nameEl, isMobile }) => {
     el.style.left = `${final[0]}px`;
     el.style.top = `${final[1]}px`;
     el.style.opacity = '1';
+    el.style.opacity = '0';
     place(el, stack[0] - final[0], drop.topY - final[1]);
   });
 
@@ -155,9 +158,19 @@ export const playOpener = ({ wordEls, nameEl, isMobile }) => {
       const { stack, final } = pos[i];
       const height = stack[1] - drop.topY;
       const fallTime = Math.sqrt((2 * height) / drop.gravity);
-      return [start(0, 1, { delay: i * drop.stagger, duration: fallTime * total, ease }, (p) => {
-        place(el, stack[0] - final[0], stack[1] - height * (1 - p) - final[1]);
-      })];
+
+      // Free fall covers (t / fallTime)^2 of the height, so a fraction f of the distance is reached at fallTime * sqrt(f)
+      const fadeBegin = fallTime * Math.sqrt(drop.fadeStart);
+      const fadeLength = fallTime * (Math.sqrt(drop.fadeEnd) - Math.sqrt(drop.fadeStart));
+
+      return [
+        start(0, 1, { delay: i * drop.stagger, duration: fallTime * total, ease }, (p) => {
+          place(el, stack[0] - final[0], stack[1] - height * (1 - p) - final[1]);
+        }),
+        start(0, 1, { delay: i * drop.stagger + fadeBegin, duration: fadeLength, ease: 'linear' }, (v) => {
+          el.style.opacity = v;
+        }),
+      ];
     });
     await wait(drops);
     if (cancelled) return;

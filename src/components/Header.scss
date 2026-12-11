@@ -127,6 +127,7 @@
     top: var(--word-start-y);
     transform: translate(-50%, -50%);
     white-space: nowrap;
+    will-change: transform, opacity;
   }
 
   &__name {

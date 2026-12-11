@@ -240,13 +240,14 @@
   .lightbox-gallery {
     grid-column: 1;
     grid-row: 2;
+    padding: 0;
   }
 
   .lightbox-info {
     grid-column: 1;
     grid-row: 1;
     overflow: visible;
-    padding: 0 30px;
+    padding: 0;
   }
 
   .lightbox-writeup {
