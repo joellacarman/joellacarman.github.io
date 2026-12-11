@@ -5,7 +5,7 @@ export function TextGridLayout({ article }) {
       
         <div key={article.id} className="article-row">
           <div className="article-image">
-            <img src={`/assets/img/${article.publicationId}/${article.image}.webp`} alt={article.title} />
+            <img src={`/assets/img/${article.publicationId}/${article.images?.[0]}`} alt={article.title} />
           </div>
           <div className="article-text">
             <h3>{article.title}</h3>

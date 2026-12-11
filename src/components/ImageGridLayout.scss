@@ -11,20 +11,26 @@
     row-gap: 20px;
 }
 
+.image-wrapper {
+  aspect-ratio: 309 / 174;
+  height: 100%;
+}
+
 .image-card {
 
   cursor: pointer;
-  background-color: #3d3f39;
+  background-color: #212120;
   border-radius: 2px;
   box-shadow: 1.0px 2.1px 2.1px hsl(0deg 0% 0% / 0.47);
   display: flex;
   flex-direction: column;
-  padding: 4px;
+  padding: 10px;
   position: relative;
   overflow: hidden;
 
   &.no-link {
-    cursor: unset;
+    cursor: default;
+    pointer-events: none;
   }
 
   img {
@@ -73,26 +79,25 @@
 
 .article-title {
   color: $color-text-secondary;
-  font-family: "Alegreya";
-  font-size: 21px;
+  font-family: 'Conductor';
+  font-size: 22px;
   font-weight: 700;
   line-height: 0.8;
-  margin: 4px 0;
+  margin: 8px 0;
 }
 
-.article-role {
+.article-meta {
   color: $color-text-primary;
   display: flex;
-  font-family: "League Mono";
-  font-size: 12px;
-  font-weight: 500;
+  font-family: "League Spartan", monospace;
+  font-size: 11px;
   justify-content: space-between;
-  
-  opacity: 0.6;
+  letter-spacing: 1.6px;
+  opacity: 0.7;
   text-transform: uppercase;
 }
 
-.image-card:hover {
+.image-card:not(.no-link):hover {
   opacity: 0.6;
   transition: opacity 0.3s ease-in-out;
 }
@@ -102,4 +107,3 @@
         gap: 8px;
     }
 }
-

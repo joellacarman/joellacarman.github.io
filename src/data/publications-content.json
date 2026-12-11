@@ -1,0 +1,497 @@
+{
+  "publications": [
+    {
+      "id": "natgeo",
+      "name": "National Geographic",
+      "layout": "image-grid",
+      "articles": [
+        {
+          "id": "poy25",
+          "title": "Pictures of the year",
+          "publicationId": "natgeo",
+          "content": [
+            "This annual franchise is one of the highest profile projects of the year for National Geographic. It is promoted heavily across the Disney ecosystem and is a consistent driver of audience growth. For the last two years I have been the lead for our team on the project. It’s a great opportunity to flex organization and management skills, working closely with staff across the company.",
+            "For our team, Pictures of the Year and its companion behind the scenes stories challenge us to elevate simple text-and-words projects and deliver something truly special. We work with the design team to craft standout typography and layouts while looking to frontiers for ways to elevate with interesting transitions: smooth scroll, shaders, and smart interactions.",
+            "This series has been recognized with People’s Voice Webby for Best Use of Photography for 2024 and 2025, and a Webby for Best Use of Photography in 2024."
+          ],
+          "images": [
+            "poy25.webp"
+          ],
+          "date": "Nov. 17, 2026",
+          "role": "dev (react)",
+          "hasAward": true,
+          "articleUrl": "https://www.nationalgeographic.com/photography/graphics/pictures-of-the-year-2026",
+          "lightboxReady": true
+        },
+        {
+          "id": "hot-water",
+          "title": "Hot water",
+          "publicationId": "natgeo",
+          "content": [
+            "Our story embraces the challenge of grasping one enormous number: The amount of excess energy entering the world’s oceans. At the time of this story’s writing, scientists calculated it at 14 zettajoules for one year, nearly 28 times as much electricity as all of humanity used in the same period.",
+            "I enjoyed working with illustrator and animator Iris Gottleib on visuals. Art directing was a new challenge for me and they made it easy. I also designed and built the story, focusing on interesting ways to scroll.",
+            "The line drawings and gifs were something different for National Geographic, where cutting edge photography and 3D renderings are more common. I think it works here where the comparisons are more gestural; precision isn’t the point.",
+            "This story was part of a portfolio that the Society for News Design gave an Award of Excellence."
+          ],
+          "images": [
+            "hot-water.gif",
+            "ocean-storm.gif",
+            "timewarp.png"
+          ],
+          "date": "Oct. 1, 2025",
+          "role": "design | dev (react) | art direction",
+          "articleUrl": "https://www.nationalgeographic.com/environment/graphics/ocean-temperature-changes",
+          "caption": "I think this is supposed to be the write up",
+          "lightboxReady": true
+        },
+        {
+          "id": "religion",
+          "title": "How will religions grow?",
+          "publicationId": "natgeo",
+          "content": [
+            "Most of our readers are in the United States, one of a few global outlier countries with a growing non-affiliated population. Our sense of the future of religion is likely to be different from that of people in the rest of the world. I organized the story around these differing trajectories, a basic “you may think it’s like this, but it’s like that” framework.",
+            "The strong information design and elevated aesthetic were noted by judges from the Society for News Design, who awarded the piece a bronze medal in 2025."
+          ],
+          "images": [
+            "religions.gif",
+            "religion-header.webp",
+            "religion-us.webp"
+          ],
+          "date": "Feb. 18, 2025",
+          "role": "design | dev (react) | story",
+          "hasAward": true,
+          "articleUrl": "https://www.nationalgeographic.com/culture/graphics/world-religions-global-changes",
+          "lightboxReady": true
+        }
+      ]
+    },
+    {
+      "id": "nbc",
+      "name": "NBC News Digital",
+      "layout": "image-grid",
+      "articles": [
+        {
+          "id": "road-270",
+          "title": "Road to 270",
+          "publicationId": "nbc",
+          "content": [
+            "This project was a light redesign of 2020’s Road to 270. I focused on enhancing the workability for the mobile audience. Selections can be made by tapping on the map or using the tray that slides horizontally underneath. There is room  for both map and tray together, even on small phones.",
+            "The late switch in Democratic candidates was easily handled thanks to how variables work and the lucky break that both “Biden” and “Harris” are similar in length."
+          ],
+          "images": [
+            "road-270.webp",
+            "270-mobile.webp"
+          ],
+          "role": "design | dev (svelte)",
+          "articleUrl": "https://www.nbcnews.com/specials/road-to-270-electoral-college-interactive-map-2024-election",
+          "category": "games",
+          "caption": "TK tktkktkt",
+          "lightboxReady": true
+        },
+        {
+          "id": "money-laundering",
+          "title": "Drugs & money",
+          "publicationId": "nbc",
+          "content": [
+            "This inline graphic"
+          ],
+          "images": [
+            "money-laundering.webp"
+          ],
+          "role": "illustration | design",
+          "articleUrl": "https://www.nbcnews.com/investigations/marijuana-mexican-cartels-stunning-rise-chinese-money-launderers-rcna158030",
+          "category": "graphics",
+          "caption": "TK tkktktktktk",
+          "hide": true
+        },
+        {
+          "id": "spy-balloon",
+          "title": "The balloon was huge",
+          "publicationId": "nbc",
+          "content": [
+            "This <a href=\"https://www.nbcnews.com/politics/national-security/downed-chinese-balloon-was-200-feet-tall-us-military-says-rcna69371\" target=\"_blank\" rel=\"noopener noreferrer\">graphic</a> has enjoyed over 1.4M views on Twitter. It was written up in <a href=\"https://flowingddata.com/2023/02/06/scale-of-the-chinese-balloon/\" target=\"_blank\" rel=\"noopener noreferrer\">Flowing Data</a> and mentioned by fellow NICAR 2023 attendees (“oh, you did the Snoopy graphic!”). It was a strange cultural moment. Was it all a dream?",
+            "I got to work on a follow up making a deeper dive into the <a href=\"https://www.nbcnews.com/science/science-news/unidentified-flying-objects-weather-balloons-mystery-rcna70403\" target=\"_blank\" rel=\"noopener noreferrer\">life of a normal weather balloon</a>."
+          ],
+          "images": [
+            "spy-balloon.webp",
+            "snoopy-tw.webp",
+            "weather-balloon.webp"
+          ],
+          "role": "illustration | design",
+          "articleUrl": "https://x.com/TomNamako/status/1622755810278359042",
+          "category": "graphics",
+          "caption": "This <a href=\"https://www.nbcnews.com/politics/national-security/downed-chinese-balloon-was-200-feet-tall-us-military-says-rcna69371\">graphic</a> has enjoyed 1.5M views on Twitter.",
+          "lightboxReady": true
+        },
+        {
+          "id": "fdic",
+          "title": "Silicon Valley Bank failure",
+          "publicationId": "nbc",
+          "images": [
+            "fdic.webp",
+            "bank-failure.webp"
+          ],
+          "role": "illustration | design",
+          "articleUrl": "https://www.nbcnews.com/data-graphics/fdic-bank-collapse-deposit-insurance-rcna75066",
+          "category": "graphics",
+          "caption": "TKTKT",
+          "lightboxReady": false
+        },
+        {
+          "id": "election-deniers",
+          "title": "Election deniers",
+          "publicationId": "nbc",
+          "images": [
+            "election-deniers.webp"
+          ],
+          "role": "dev (d3)",
+          "articleUrl": "https://www.nbcnews.com/politics/2022-election/republicans-denied-questioned-2020-election-on-ballot-rcna55824",
+          "category": "graphics",
+          "caption": "tktktk",
+          "lightboxReady": false
+        },
+        {
+          "id": "pardon-trump",
+          "title": "Who would pardon Trump?",
+          "publicationId": "nbc",
+          "images": [
+            "pardon-trump.webp"
+          ],
+          "role": "ai2html",
+          "articleUrl": "https://www.nbcnews.com/politics/donald-trump/gop-candidates-stand-potential-trump-pardon-rcna90500",
+          "category": "graphics",
+          "caption": "TK",
+          "lightboxReady": false
+        },
+        {
+          "id": "cme",
+          "title": "Coronal mass ejection",
+          "publicationId": "nbc",
+          "role": "illustration",
+          "articleUrl": "https://www.nbcnews.com/data-graphics/northern-lights-forecast-diagram-graphic-2024-rcna99053",
+          "category": "graphics",
+          "caption": "tktktk",
+          "hide": true,
+          "lightboxReady": false,
+          "images": [
+            "cme.webp"
+          ]
+        },
+        {
+          "id": "dominion-docs",
+          "title": "Fox’s redactions",
+          "publicationId": "nbc",
+          "images": [
+            "dominion-docs.gif"
+          ],
+          "role": "dev | design",
+          "articleUrl": "https://www.nbcnews.com/media/see-fox-news-tried-redact-dominion-defamation-case-rcna77481",
+          "category": "graphics",
+          "caption": "tktktk",
+          "lightboxReady": false
+        },
+        {
+          "id": "mini-truck",
+          "title": "Japanese mini-trucks",
+          "publicationId": "nbc",
+          "role": "illustration",
+          "articleUrl": "https://www.nbcnews.com/business/autos/kei-trucks-are-gaining-popularity-us-small-size-low-prices-rcna156653",
+          "category": "illustration",
+          "caption": "tktkt",
+          "lightboxReady": false,
+          "images": [
+            "mini-truck.webp"
+          ]
+        },
+        {
+          "id": "maternal-poverty",
+          "title": "Trigger law states & poverty",
+          "publicationId": "nbc",
+          "images": [
+            "maternal-poverty.webp"
+          ],
+          "role": "dev (d3)",
+          "articleUrl": "https://www.nbcnews.com/data-graphics/maternal-poverty-levels-higher-abortion-trigger-law-states-rcna35788",
+          "category": "graphics",
+          "caption": "tktkt",
+          "lightboxReady": false
+        },
+        {
+          "id": "savings",
+          "title": "Inflation & your savings",
+          "publicationId": "nbc",
+          "images": [
+            "investments.webp"
+          ],
+          "role": "design | dev (d3)",
+          "articleUrl": "https://www.nbcnews.com/business/economy/savings-simulator-money-beating-inflation-rcna92034",
+          "category": "graphics",
+          "caption": "TKTKT",
+          "hide": true
+        },
+        {
+          "id": "rockets",
+          "title": "New rockets",
+          "publicationId": "nbc",
+          "images": [
+            "rockets.webp"
+          ],
+          "role": "illustration",
+          "articleUrl": "https://www.nbcnews.com/specials/failure-to-launch/index.html",
+          "category": "illustration",
+          "caption": "It’s not 3D but people liked it anyway.",
+          "lightboxReady": false
+        },
+        {
+          "id": "jet",
+          "title": "‘Covid Confession’ icons",
+          "publicationId": "nbc",
+          "images": [
+            "covid-jet.webp"
+          ],
+          "role": "illustration",
+          "articleUrl": "https://www.nbcnews.com/data-graphics/coronavirus-confessions-share-anonymous-stories-time-covid-19-rcna24133",
+          "category": "illustration",
+          "caption": "TK tktkktkt",
+          "lightboxReady": false
+        },
+        {
+          "id": "pickleball",
+          "title": "Pickleball explainer",
+          "publicationId": "nbc",
+          "images": [
+            "pickleball.webp"
+          ],
+          "role": "illustration",
+          "articleUrl": "https://www.nbcnews.com/data-graphics/pickleball-fastest-growing-sport-pandemic-rcna24620",
+          "category": "illustration",
+          "caption": "TK tktkktkt",
+          "lightboxReady": false
+        },
+        {
+          "id": "senate",
+          "title": "Senate What If",
+          "publicationId": "nbc",
+          "content": [
+            "I designed this piece in response to a simple, three-part brief: The game should convey to the reader which seats are up for grabs in the midterms, which way a seat currently leans, and let the reader assign those seats to either party and see how the balance of power changes.",
+            "I saw a way to elegantly knock out all three of these using a beeswarm chart. The ability to show clustered data made it a natural way to visualize political leanings, even the mix of categorical (Cook ratings) and continuous (win margins) we had here. Using it as interface seemed interesting and elegant, and a bit of user testing revealed it was fairly intuitive.",
+            "We worked with accessibility experts to make the game playable for more users. We were able to test the site and implement feedback from real people about the assistive-device experience. All together, this took a considerable amount of development time, probably 1/4 overall, and was a great learning experience. I’ve been in thousands of conversations about accessibility but this was the first time I worked on a project that really implemented it and I’m thankful to have had the opportunity.",
+            "For 2026 (I was no longer at NBC) the team made some smart streamlining choices in the visual but left it largely as it was. I was honored to see a bit of my work survive without me."
+          ],
+          "images": [
+            "senate.webp",
+            "senate-game.png",
+            "ph_senate-game.png"
+          ],
+          "date": "Oct. 3, 2022",
+          "role": "design | dev (d3)",
+          "articleUrl": "https://www.nbcnews.com/politics/2022-election/senate-what-if-2022-rcna50037",
+          "category": "games",
+          "caption": "TK tktkktkt",
+          "lightboxReady": true
+        },
+        {
+          "id": "abortion-laws",
+          "title": "Abortion law tracker",
+          "publicationId": "nbc",
+          "images": [
+            "abortion-law-tracker.webp"
+          ],
+          "role": "design | dev (d3)",
+          "articleUrl": "https://www.nbcnews.com/data-graphics/abortion-state-tracking-trigger-laws-bans-restrictions-rcna36199",
+          "category": "graphic",
+          "caption": "TK tktkktkt",
+          "hide": true
+        },
+        {
+          "id": "bitcoin",
+          "title": "Bitcoin savings",
+          "publicationId": "nbc",
+          "images": [
+            "bitcoin.webp"
+          ],
+          "role": "design | dev (d3)",
+          "articleUrl": "https://www.nbcnews.com/specials/bitcoin-investment-simulator-can-you-beat-the-market/index.html",
+          "category": "games",
+          "caption": "TK tktkktkt",
+          "hide": true
+        },
+        {
+          "id": "pyv",
+          "title": "Plan your vote",
+          "publicationId": "nbc",
+          "images": [
+            "pyv.webp"
+          ],
+          "role": "design | dev",
+          "articleUrl": "https://www.nbcnews.com/specials/plan-your-vote-2022-elections",
+          "category": "graphic",
+          "caption": "TK tktkktkt",
+          "hide": true,
+          "lightboxReady": false
+        }
+      ]
+    },
+    {
+      "id": "others",
+      "name": "CNN & others",
+      "layout": "image-grid",
+      "articles": [
+        {
+          "id": "dem-ideology",
+          "title": "Dems shifted left",
+          "publicationId": "cnn-others",
+          "images": [
+            "sm_enten-dem-cand-ideology.webp"
+          ],
+          "role": "ai2html",
+          "articleUrl": "https://www.cnn.com/2019/02/12/politics/2020-democratic-field-more-liberal-than-past-years/index.html",
+          "category": "graphics",
+          "caption": "TKTKTK",
+          "specificPub": "cnn",
+          "lightboxReady": false
+        },
+        {
+          "id": "debate",
+          "title": "Who qualified to debate?",
+          "publicationId": "cnn-others",
+          "images": [
+            "debate-qualified-sm.webp"
+          ],
+          "role": "design | dev (d3)",
+          "articleUrl": "https://www.cnn.com/2019/05/09/politics/democratic-primary-debates-tracking-qualifications-polling-fundraising/index.html",
+          "category": "graphics",
+          "caption": "TKTKTK",
+          "specificPub": "cnn",
+          "lightboxReady": false
+        },
+        {
+          "id": "trumpg20",
+          "title": "Trump at the G20",
+          "publicationId": "cnn-others",
+          "images": [
+            "trump-putin-xi.webp"
+          ],
+          "role": "photo illustration",
+          "articleUrl": "https://www.cnn.com/2019/06/26/politics/donald-trump-xi-jinping-vladimir-putin-g20-meetings/index.html",
+          "category": "graphics",
+          "caption": "TKTKTK",
+          "specificPub": "cnn",
+          "lightboxReady": false
+        },
+        {
+          "id": "cand-ages",
+          "title": "Age range of the candidates",
+          "publicationId": "cnn-others",
+          "images": [
+            "pres-cand-age-sm.webp"
+          ],
+          "role": "design | dev (d3)",
+          "articleUrl": "https://www.cnn.com/2019/03/23/politics/2020-presidential-race-generation-gap/index.html",
+          "category": "graphics",
+          "caption": "TKTKTK",
+          "specificPub": "cnn",
+          "lightboxReady": false
+        },
+        {
+          "id": "women-in-congress",
+          "title": "Women in Congress",
+          "publicationId": "cnn-others",
+          "images": [
+            "women-in-congress-sm.webp"
+          ],
+          "role": "ai2html",
+          "articleUrl": "https://www.cnn.com/2018/11/07/politics/history-making-night-for-women/index.html",
+          "category": "graphics",
+          "caption": "TKTKTK",
+          "specificPub": "cnn",
+          "lightboxReady": false
+        },
+        {
+          "id": "housing-first",
+          "title": "Housing first",
+          "publicationId": "cnn-others",
+          "images": [
+            "denver-hed-sm.webp"
+          ],
+          "role": "illustration",
+          "articleUrl": "https://www.urban.org/features/housing-first-breaks-homelessness-jail-cycle",
+          "category": "graphics",
+          "caption": "TKTKTK",
+          "specificPub": "The Urban Institute",
+          "hide": false,
+          "lightboxReady": false
+        },
+        {
+          "id": "recruit",
+          "title": "Join NLC",
+          "publicationId": "cnn-others",
+          "images": [
+            "recruit.webp"
+          ],
+          "articleUrl": "/assets/pdfs/FINAL-recruiting-brochure.pdf",
+          "category": "graphics",
+          "caption": "TKTKTK",
+          "specificPub": "National League of Cities",
+          "hide": true
+        },
+        {
+          "id": "cake",
+          "title": "It’s your birthday",
+          "publicationId": "cnn-others",
+          "images": [
+            "cake.webp"
+          ],
+          "role": "illustration",
+          "articleUrl": "",
+          "category": "graphics",
+          "caption": "TKTKTK",
+          "specificPub": "Personal project",
+          "lightboxReady": false
+        },
+        {
+          "id": "impressions",
+          "title": "Impressions",
+          "publicationId": "cnn-others",
+          "images": [
+            "page-views.webp"
+          ],
+          "role": "illustration",
+          "articleUrl": "",
+          "category": "graphics",
+          "caption": "TKTKTK",
+          "specificPub": "Personal project",
+          "lightboxReady": false
+        },
+        {
+          "id": "mask-chain",
+          "title": "Mask chain",
+          "publicationId": "cnn-others",
+          "images": [
+            "mask-chain.webp"
+          ],
+          "role": "illustration",
+          "articleUrl": "",
+          "category": "graphics",
+          "caption": "TKTKTK",
+          "specificPub": "Personal project",
+          "lightboxReady": false
+        },
+        {
+          "id": "pood",
+          "title": "Thanks for stopping by",
+          "publicationId": "cnn-others",
+          "images": [
+            "pood.webp"
+          ],
+          "role": "illustration",
+          "articleUrl": "",
+          "category": "graphics",
+          "caption": "TKTKTK",
+          "specificPub": "Personal project",
+          "lightboxReady": false
+        }
+      ]
+    }
+  ]
+}

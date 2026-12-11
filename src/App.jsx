@@ -17,8 +17,9 @@ function App() {
 
   const isFontListLoaded = useFontFaceObserver([
     { family: `GregamTightOrigins` },
-    { family: `League Mono` },
-    { family: `Alegreya` },
+    { family: `League Spartan` },
+    { family: `Conductor` },
+    { family: `PT Serif` },
   ]);
 
   const handlePublicationSelect = (pubId) => {

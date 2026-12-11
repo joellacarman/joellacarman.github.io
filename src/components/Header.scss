@@ -69,9 +69,10 @@
 .publication-name {
   color: $color-text-secondary;
   cursor: pointer;
-  font-family: 'League Mono';
-  font-size: 14px;
-  letter-spacing: 1.5px;
+  font-family: 'League Spartan', monospace;
+  font-size: 12px;
+  letter-spacing: 1.6px;
+  line-height: 0.75;
   padding: 2px;
   text-transform: uppercase;
 }
@@ -298,7 +299,7 @@
   }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 1015px) {
   .header {
     display: flex;
     justify-content: center;
@@ -310,15 +311,8 @@
       line-height: 0.55;
       padding-bottom: 1.1rem;
       white-space: wrap;
-
-      span {
-        padding-left: 1rem;
-      }
     }
 
-    span {
-      display: block;
-    }
   }
 
   .header-opener {
@@ -342,11 +336,11 @@
     }
 
     &__word {
-      font-size: 70px;
+      font-size: 60px;
     }
 
     &__name {
-      font-size: 95px;
+      font-size: 80px;
       left: 49.6%;
       top: 43.94%;
     }

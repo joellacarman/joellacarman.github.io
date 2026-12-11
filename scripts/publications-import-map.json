@@ -1,0 +1,26 @@
+{
+  "publicationsPath": "publications",
+  "publicationFields": {
+    "id": "id",
+    "name": "name",
+    "layout": "layout"
+  },
+  "articlesPath": "articles",
+  "articleFields": {
+    "id": "id",
+    "title": "title",
+    "publicationId": "publicationId",
+    "content": "content",
+    "images": "images",
+    "date": "date",
+    "role": "role",
+    "hasAward": "hasAward",
+    "articleUrl": "articleUrl",
+    "category": "category",
+    "caption": "caption",
+    "specificPub": "specificPub",
+    "hide": "hide",
+    "lightboxReady": "lightboxReady",
+    "detailImgs": "detailImgs"
+  }
+}

@@ -6,8 +6,12 @@ import './ScrollableContent.scss';
 const articles = publications.flatMap((publication) => {
   if (publication.layout !== 'image-grid') return [];
 
-  return publication.articles.map((article, index) => ({
+  const visibleArticles = publication.articles.filter((article) => !article.hide);
+  return visibleArticles.map((article, index) => ({
     ...article,
+    publicationName: article.publicationId === 'cnn-others' && article.specificPub
+      ? article.specificPub
+      : publication.name,
     navPublicationId: index === 0 ? publication.id : null,
   }));
 });

@@ -5,36 +5,36 @@ import './Header.scss';
 const words = [
   {
     text: 'design',
-    start: [716, 250],
-    startMobile: [185, 246],
+    start: [710, 276],
+    startMobile: [183, 286],
     desktop: [855, 287],
-    mobile: [204, 319],
+    mobile: [202, 276],
   },
   {
     text: 'editorial',
-    start: [716, 350],
-    startMobile: [185, 162],
+    start: [716, 365],
+    startMobile: [185, 332],
     desktop: [743, 372],
-    mobile: [175, 274],
+    mobile: [175, 319],
   },
   {
     text: 'web dev',
     start: [716, 450],
-    startMobile: [185, 332],
+    startMobile: [185, 375],
     desktop: [960, 438],
     mobile: [252, 470],
   },
   {
     text: 'motion graphics',
-    start: [716, 550],
-    startMobile: [185, 426],
+    start: [716, 535],
+    startMobile: [185, 416],
     desktop: [979, 522],
     mobile: [213, 426],
   },
   {
     text: 'data',
-    start: [716, 660],
-    startMobile: [185, 517],
+    start: [740, 630],
+    startMobile: [185, 460],
     desktop: [944, 607],
     mobile: [152, 509],
   },
@@ -390,10 +390,12 @@ export function Header({ publications, isFontListLoaded, onPublicationSelect }) 
                         nameLetter.left - webDevLetter.right,
                         0,
                       );
-
+console.log('verticalOverlap:', verticalOverlap, 'horizontalGap:', horizontalGap)
                       if (verticalOverlap > 0 && horizontalGap <= 2) {
+                        
                         wordScatterStartedRef.current = true;
                         setLayoutSettled(true);
+                        debugger
                         wordScatterFrameRef.current = null;
                         return;
                       }
@@ -419,7 +421,7 @@ export function Header({ publications, isFontListLoaded, onPublicationSelect }) 
                 joella carman
               </span>
             )}
-            <span className="header-opener__portfolio" aria-hidden="true">portfolio</span>
+            {/* <span className="header-opener__portfolio" aria-hidden="true">portfolio</span> */}
           </div>
           <button
             className="header-opener__scroll"

@@ -1,20 +1,15 @@
 import { useEffect, useRef } from 'react';
 import './Lightbox.scss';
 import { useHeader } from '../context/HeaderContext';
+import { sanitizeHtml } from '../utils/sanitizeHtml';
 
 export function Lightbox({ article, articleIndex, articles, onNavigate, onClose }) {
   const { headerHeight } = useHeader();
   const overlayRef = useRef(null);
   const images = [
-    ...(article.image
-      ? [{
-        src: `/assets/img/${article.publicationId}/${article.image}.${article.specialType ?? 'webp'}`,
-        alt: article.title || 'Project image',
-      }]
-      : []),
-    ...(article.detailImgs ?? []).map((image) => ({
+    ...(article.images ?? []).map((image) => ({
       src: `/assets/img/${article.publicationId}/${image}`,
-      alt: article.title || 'Project detail image',
+      alt: article.title || 'Project image',
     })),
   ];
   const paragraphs = Array.isArray(article.content)
@@ -22,6 +17,8 @@ export function Lightbox({ article, articleIndex, articles, onNavigate, onClose 
     : article.content
       ? [article.content]
       : [];
+  const nextArticle = articles[(articleIndex + 1) % articles.length];
+  const nextStoryTitle = nextArticle.title || nextArticle.specificPub || 'Project';
 
   useEffect(() => {
     const root = document.documentElement;
@@ -81,41 +78,38 @@ export function Lightbox({ article, articleIndex, articles, onNavigate, onClose 
         </div>
         <div className="lightbox-info">
           <div className="lightbox-story-heading">
-            <h2 id="lightbox-title">{article.title || article.specificPub || 'Project'}</h2>
             {article.role && <p className="lightbox-role">{article.role}</p>}
-            {article.articleUrl && (
-              <a
-                href={article.articleUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="lightbox-link"
-              >
-                Read the story
-              </a>
-            )}
+            <h2 id="lightbox-title">{article.title || article.specificPub || 'Project'}</h2>
           </div>
+          {article.articleUrl && (
+            <a
+              href={article.articleUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="lightbox-link"
+            >
+              Read the story
+            </a>
+          )}
           <div className="lightbox-writeup">
             {paragraphs.map((paragraph, index) => (
-              <p key={`${article.id}-paragraph-${index}`}>{paragraph}</p>
+              <p
+                key={`${article.id}-paragraph-${index}`}
+                dangerouslySetInnerHTML={{ __html: sanitizeHtml(paragraph) }}
+              />
             ))}
           </div>
+          <nav className="lightbox-navigation" aria-label="Browse stories">
+            <button
+              type="button"
+              onClick={() => onNavigate((articleIndex + 1) % articles.length)}
+              aria-label={`Read next: ${nextStoryTitle}`}
+            >
+              <span className="lightbox-next-label">Read next: {nextStoryTitle}</span>
+              <span className="lightbox-next-arrow">→</span>
+            </button>
+          </nav>
         </div>
-        <nav className="lightbox-navigation" aria-label="Browse stories">
-          <button
-            type="button"
-            onClick={() => onNavigate((articleIndex - 1 + articles.length) % articles.length)}
-            aria-label="Previous story"
-          >
-            ←
-          </button>
-          <button
-            type="button"
-            onClick={() => onNavigate((articleIndex + 1) % articles.length)}
-            aria-label="Next story"
-          >
-            →
-          </button>
-        </nav>
       </section>
     </div>
   );

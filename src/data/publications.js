@@ -1,4 +1,6 @@
-export const publications = [
+import publicationsContent from './publications-content.json' with { type: 'json' };
+
+const publicationData = [
   {
     id: 'natgeo',
     name: 'National Geographic',
@@ -9,7 +11,7 @@ export const publications = [
         title: 'Pictures of the year',
         publicationId: 'natgeo',
         content: [],
-        image: 'poy25',
+        images: ['poy25.webp'],
         date: 'Nov. 2025',
         role: 'dev (react)',
         hasAward: true,
@@ -21,7 +23,7 @@ export const publications = [
         publicationId: 'natgeo',
         content: ['TKTKTKT.'],
         caption: 'I think this is supposed to be the write up',
-        image: 'hot-water',
+        images: ['hot-water.webp'],
         date: 'Oct. 2025',
         role: 'design, dev (react), art direction',
         articleUrl: 'https://www.nationalgeographic.com/environment/graphics/ocean-temperature-changes'
@@ -39,7 +41,7 @@ export const publications = [
         title: 'How will religions grow?',
         publicationId: 'natgeo',
         content: ['Additional article with more information and details.'],
-        image: 'religions',
+        images: ['religions.webp'],
         date: 'TK Jan. 2025',
         role: 'design, dev (react), story',
         hasAward: true,
@@ -58,7 +60,7 @@ export const publications = [
         title: 'Road to 270',
         category: 'games',
         publicationId: 'nbc',
-        image: 'road-270',
+        images: ['road-270.webp'],
         caption: 'TK tktkktkt',
         role: 'design, dev (svelte)',
         articleUrl: 'https://www.nbcnews.com/specials/road-to-270-electoral-college-interactive-map-2024-election'
@@ -68,7 +70,7 @@ export const publications = [
         title: 'Drugs & money',
         category: 'graphics',
         publicationId: 'nbc',
-        image: 'money-laundering',
+        images: ['money-laundering.webp'],
         caption: 'TK tkktktktktk',
         role: 'illustration, design',
         articleUrl: 'https://www.nbcnews.com/investigations/marijuana-mexican-cartels-stunning-rise-chinese-money-launderers-rcna158030'
@@ -78,7 +80,7 @@ export const publications = [
         title: 'The balloon was huge',
         category: 'graphics',
         publicationId: 'nbc',
-        image: 'spy-balloon',
+        images: ['spy-balloon.webp'],
         role: 'illustration, design',
         caption: 'This <a href="https://www.nbcnews.com/politics/national-security/downed-chinese-balloon-was-200-feet-tall-us-military-says-rcna69371">grapiic</a> has enjoyed 1.5M views on Twitter.',
         articleUrl: 'https://x.com/TomNamako/status/1622755810278359042'
@@ -88,7 +90,7 @@ export const publications = [
         title: 'Silicon Valley Bank failure',
         category: 'graphics',
         publicationId: 'nbc',
-        image: 'fdic',
+        images: ['fdic.webp'],
         caption: 'TKTKT',
         role: 'illustration, design',
         articleUrl: 'https://www.nbcnews.com/data-graphics/fdic-bank-collapse-deposit-insurance-rcna75066'
@@ -98,7 +100,7 @@ export const publications = [
         title: 'Election deniers',
         category: 'graphics',
         publicationId: 'nbc',
-        image: 'election-deniers',
+        images: ['election-deniers.webp'],
         caption: 'tktktk',
         role: 'dev (d3)',
         articleUrl: 'https://www.nbcnews.com/politics/2022-election/republicans-denied-questioned-2020-election-on-ballot-rcna55824'
@@ -108,7 +110,7 @@ export const publications = [
         title: 'Who would pardon Trump?',
         category: 'graphics',
         publicationId: 'nbc',
-        image: 'pardon-trump',
+        images: ['pardon-trump.webp'],
         caption: 'TK',
         role: 'ai2html',
         articleUrl: 'https://www.nbcnews.com/politics/donald-trump/gop-candidates-stand-potential-trump-pardon-rcna90500'
@@ -118,7 +120,7 @@ export const publications = [
         title: 'Coronal mass ejection',
         category: 'graphics',
         publicationId: 'nbc',
-        image: 'cme',
+        images: ['cme.webp'],
         caption: 'tktktk',
         role: 'illustration',
         articleUrl: 'https://www.nbcnews.com/data-graphics/northern-lights-forecast-diagram-graphic-2024-rcna99053'
@@ -128,8 +130,7 @@ export const publications = [
         title: 'Fox’s redactions',
         category: 'graphics',
         publicationId: 'nbc',
-        image: 'dominion-docs',
-        specialType: 'gif',
+        images: ['dominion-docs.gif'],
         caption: 'tktktk',
         role: 'dev (js)',
         articleUrl: 'https://www.nbcnews.com/media/see-fox-news-tried-redact-dominion-defamation-case-rcna77481'
@@ -139,7 +140,7 @@ export const publications = [
         title: 'Japanese mini-trucks',
         category: 'illustration',
         publicationId: 'nbc',
-        image: 'mini-truck',
+        images: ['mini-truck.webp'],
         caption: 'tktkt',
         role: 'illustration',
         articleUrl: 'https://www.nbcnews.com/business/autos/kei-trucks-are-gaining-popularity-us-small-size-low-prices-rcna156653'
@@ -149,7 +150,7 @@ export const publications = [
         title: 'Maternal poverty in trigger law states',
         category: 'graphics',
         publicationId: 'nbc',
-        image: 'maternal-poverty',
+        images: ['maternal-poverty.webp'],
         caption: 'tktkt',
         role: 'dev (d3)',
         articleUrl: 'https://www.nbcnews.com/data-graphics/maternal-poverty-levels-higher-abortion-trigger-law-states-rcna35788'
@@ -159,7 +160,7 @@ export const publications = [
         title: 'Inflation & your savings',
         category: 'graphics',
         publicationId: 'nbc',
-        image: 'investments',
+        images: ['investments.webp'],
         caption: 'TKTKT',
         role: 'design, dev (d3)',
         articleUrl: 'https://www.nbcnews.com/business/economy/savings-simulator-money-beating-inflation-rcna92034'
@@ -169,7 +170,7 @@ export const publications = [
         title: 'New rockets',
         category: 'illustration',
         publicationId: 'nbc',
-        image: 'rockets',
+        images: ['rockets.webp'],
         caption: 'It’s not 3D but people liked it anyway.',
         role: 'illustration',
         articleUrl: 'https://www.nbcnews.com/specials/failure-to-launch/index.html'
@@ -179,7 +180,7 @@ export const publications = [
         title: '‘Covid Confession’ icons',
         category: 'illustration',
         publicationId: 'nbc',
-        image: 'covid-jet',
+        images: ['covid-jet.webp'],
         caption: 'TK tktkktkt',
         role: 'illustration',
         articleUrl: 'https://www.nbcnews.com/data-graphics/coronavirus-confessions-share-anonymous-stories-time-covid-19-rcna24133'
@@ -198,7 +199,7 @@ export const publications = [
         title: 'Pickleball explainer',
         category: 'illustration',
         publicationId: 'nbc',
-        image: 'pickleball',
+        images: ['pickleball.webp'],
         caption: 'TK tktkktkt',
         role: 'illustation',
         articleUrl: 'https://www.nbcnews.com/data-graphics/pickleball-fastest-growing-sport-pandemic-rcna24620'
@@ -218,7 +219,7 @@ export const publications = [
           'We also worked with accessibility experts to make the game playable for more users. We were able to test the site and implement feedback from real people about the assistive-device experience. All together, this took a considerable amount of development time, probably 1/4 overall, and was a great learning experience. I’ve been in thousands of conversations about accessibility but this was the first time I worked on a project that really implemented it. I’m thankful to have had the opportunity.',
         ],
         publicationId: 'nbc',
-        image: 'senate',
+        images: ['senate.webp'],
         detailImgs: ['ph_senate-game.png', 'senate-game.png'],
         caption: 'TK tktkktkt',
         role: 'design, dev (d3)',
@@ -229,7 +230,7 @@ export const publications = [
         title: 'Abortion law tracker',
         category: 'graphic',
         publicationId: 'nbc',
-        image: 'abortion-law-tracker',
+        images: ['abortion-law-tracker.webp'],
         role: 'design, dev (d3)',
         caption: 'TK tktkktkt',
         articleUrl: 'https://www.nbcnews.com/data-graphics/abortion-state-tracking-trigger-laws-bans-restrictions-rcna36199'
@@ -239,7 +240,7 @@ export const publications = [
         title: 'Bitcoin savings',
         category: 'games',
         publicationId: 'nbc',
-        image: 'bitcoin',
+        images: ['bitcoin.webp'],
         caption: 'TK tktkktkt',
         role: 'design, dev (d3)',
         articleUrl: 'https://www.nbcnews.com/specials/bitcoin-investment-simulator-can-you-beat-the-market/index.html'
@@ -249,7 +250,7 @@ export const publications = [
         title: 'Plan your vote',
         category: 'graphic',
         publicationId: 'nbc',
-        image: 'pyv',
+        images: ['pyv.webp'],
         caption: 'TK tktkktkt',
         role: 'design, dev (js)',
         articleUrl: 'https://www.nbcnews.com/specials/plan-your-vote-2022-elections'
@@ -267,7 +268,7 @@ export const publications = [
         category: 'graphics',
         publicationId: 'cnn-others',
         specificPub: 'cnn',
-        image: 'sm_enten-dem-cand-ideology',
+        images: ['sm_enten-dem-cand-ideology.webp'],
         caption: 'TKTKTK',
         role: 'ai2html',
         articleUrl: 'https://www.cnn.com/2019/02/12/politics/2020-democratic-field-more-liberal-than-past-years/index.html'
@@ -278,7 +279,7 @@ export const publications = [
         category: 'graphics',
         publicationId: 'cnn-others',
         specificPub: 'cnn',
-        image: 'debate-qualified-sm',
+        images: ['debate-qualified-sm.webp'],
         caption: 'TKTKTK',
         role: 'design, dev (d3)',
         articleUrl: 'https://www.cnn.com/2019/05/09/politics/democratic-primary-debates-tracking-qualifications-polling-fundraising/index.html'
@@ -289,7 +290,7 @@ export const publications = [
         category: 'graphics',
         publicationId: 'cnn-others',
         specificPub: 'cnn',
-        image: 'trump-putin-xi',
+        images: ['trump-putin-xi.webp'],
         caption: 'TKTKTK',
         role: 'photo illustration',
         articleUrl: 'https://www.cnn.com/2019/06/26/politics/donald-trump-xi-jinping-vladimir-putin-g20-meetings/index.html'
@@ -300,7 +301,7 @@ export const publications = [
         category: 'graphics',
         publicationId: 'cnn-others',
         specificPub: 'cnn',
-        image: 'pres-cand-age-sm',
+        images: ['pres-cand-age-sm.webp'],
         caption: 'TKTKTK',
         role: 'design, dev (d3)',
         articleUrl: 'https://www.cnn.com/2019/03/23/politics/2020-presidential-race-generation-gap/index.html'
@@ -311,7 +312,7 @@ export const publications = [
         category: 'graphics',
         publicationId: 'cnn-others',
         specificPub: 'cnn',
-        image: 'women-in-congress-sm',
+        images: ['women-in-congress-sm.webp'],
         caption: 'TKTKTK',
         role: 'ai2html',
         articleUrl: 'https://www.cnn.com/2018/11/07/politics/history-making-night-for-women/index.html'
@@ -322,7 +323,7 @@ export const publications = [
         category: 'graphics',
         publicationId: 'cnn-others',
         specificPub: 'Urban Institute',
-        image: 'denver-hed-sm',
+        images: ['denver-hed-sm.webp'],
         caption: 'TKTKTK',
         articleUrl: 'https://www.urban.org/features/housing-first-breaks-homelessness-jail-cycle'
       },
@@ -332,7 +333,7 @@ export const publications = [
         category: 'graphics',
         publicationId: 'cnn-others',
         specificPub: 'National League of Cities',
-        image: 'recruit',
+        images: ['recruit.webp'],
         caption: 'TKTKTK',
         articleUrl: '/assets/pdfs/FINAL-recruiting-brochure.pdf'
       },
@@ -342,7 +343,7 @@ export const publications = [
         category: 'graphics',
               publicationId: 'cnn-others',
         specificPub: 'Personal project',
-        image: 'cake',
+        images: ['cake.webp'],
         caption: 'TKTKTK',
         role: 'illustration',
         articleUrl: ''
@@ -353,7 +354,7 @@ export const publications = [
         category: 'graphics',
                      publicationId: 'cnn-others',
         specificPub: 'Personal project',
-        image: 'page-views',
+        images: ['page-views.webp'],
         caption: 'TKTKTK',
         role: 'illustration',
         articleUrl: ''
@@ -364,7 +365,7 @@ export const publications = [
         category: 'graphics',
         publicationId: 'cnn-others',
         specificPub: 'Personal project',
-        image: 'mask-chain',
+        images: ['mask-chain.webp'],
         caption: 'TKTKTK',
         role: 'illustration',
         articleUrl: ''
@@ -385,7 +386,7 @@ export const publications = [
         category: 'graphics',
              publicationId: 'cnn-others',
         specificPub: 'Personal project',
-        image: 'pood',
+        images: ['pood.webp'],
         caption: 'TKTKTK',
         role: 'illustration',
         articleUrl: ''
@@ -393,6 +394,31 @@ export const publications = [
     ]
   }
 ];
+
+const docPublicationsById = new Map(
+  publicationsContent.publications.map((publication) => [publication.id, publication]),
+);
+
+export const publications = publicationData.map((publication) => {
+  const docPublication = docPublicationsById.get(publication.id);
+  const docArticlesById = new Map(
+    (docPublication?.articles ?? []).map((article) => [article.id, article]),
+  );
+  const existingArticleIds = new Set(publication.articles.map((article) => article.id));
+  const mergedArticles = [
+    ...publication.articles.map((article) => ({
+      ...article,
+      ...docArticlesById.get(article.id),
+    })),
+    ...(docPublication?.articles ?? []).filter((article) => !existingArticleIds.has(article.id)),
+  ];
+
+  return {
+    ...publication,
+    ...docPublication,
+    articles: mergedArticles,
+  };
+});
 
 export function getAllEntries(){
   return publications.flatMap((pub) => pub.articles)
