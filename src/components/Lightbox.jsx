@@ -21,21 +21,6 @@ export function Lightbox({ article, articleIndex, articles, onNavigate, onClose 
   const nextStoryTitle = nextArticle.title || nextArticle.specificPub || 'Project';
 
   useEffect(() => {
-    const root = document.documentElement;
-    const body = document.body;
-    const previousRootOverflow = root.style.overflow;
-    const previousBodyOverflow = body.style.overflow;
-
-    root.style.overflow = 'hidden';
-    body.style.overflow = 'hidden';
-
-    return () => {
-      root.style.overflow = previousRootOverflow;
-      body.style.overflow = previousBodyOverflow;
-    };
-  }, []);
-
-  useEffect(() => {
     const handleKeyDown = (event) => {
       if (event.key === 'Escape') {
         onClose();
@@ -59,7 +44,7 @@ export function Lightbox({ article, articleIndex, articles, onNavigate, onClose 
       ref={overlayRef}
       className="lightbox-overlay"
       onClick={onClose}
-
+      style={{ top: `${headerHeight}px`, height: `calc(100vh - ${headerHeight}px)` }}
     >
       <section
         className="lightbox-content"
@@ -99,7 +84,7 @@ export function Lightbox({ article, articleIndex, articles, onNavigate, onClose 
               />
             ))}
           </div>
-          <nav className="lightbox-navigation" aria-label="Browse stories">
+          <nav className="lightbox-navigation__desktop" aria-label="Browse stories">
             <button
               type="button"
               onClick={() => onNavigate((articleIndex + 1) % articles.length)}
@@ -110,6 +95,16 @@ export function Lightbox({ article, articleIndex, articles, onNavigate, onClose 
             </button>
           </nav>
         </div>
+                    <nav className="lightbox-navigation__mobile" aria-label="Browse stories">
+            <button
+              type="button"
+              onClick={() => onNavigate((articleIndex + 1) % articles.length)}
+              aria-label={`Read next: ${nextStoryTitle}`}
+            >
+              <span className="lightbox-next-label">Read next: {nextStoryTitle}</span>
+              <span className="lightbox-next-arrow">→</span>
+            </button>
+          </nav>
       </section>
     </div>
   );

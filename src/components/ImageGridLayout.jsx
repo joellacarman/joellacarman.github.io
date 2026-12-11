@@ -1,15 +1,23 @@
-import { useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { Lightbox } from './Lightbox';
+import { useHeader } from '../context/HeaderContext';
 import './ImageGridLayout.scss';
 
 export function ImageGridLayout({ articles }) {
   const [selectedIndex, setSelectedIndex] = useState(null);
+  const { registerLightboxCloser } = useHeader();
+  const closeLightbox = useCallback(() => setSelectedIndex(null), []);
   const visibleArticles = articles.filter((article) => !article.hide);
   const lightboxArticles = visibleArticles.filter((article) => article.lightboxReady !== false);
   const selectedArticle = selectedIndex === null ? null : visibleArticles[selectedIndex];
   const selectedLightboxIndex = selectedArticle
     ? lightboxArticles.findIndex((article) => article.id === selectedArticle.id)
     : -1;
+
+  useEffect(() => {
+    if (!selectedArticle) return undefined;
+    return registerLightboxCloser(closeLightbox);
+  }, [closeLightbox, registerLightboxCloser, selectedArticle]);
 
   return (
     <>
@@ -65,7 +73,7 @@ export function ImageGridLayout({ articles }) {
               visibleArticle.id === article.id
             )));
           }}
-          onClose={() => setSelectedIndex(null)}
+          onClose={closeLightbox}
         />
       )}
     </>

@@ -69,10 +69,6 @@ $font-weight-medium: 600;
   white-space: nowrap;
 }
 
-// Focus states
-@mixin focus-outline {
-  outline: 4px auto -webkit-focus-ring-color;
-}
 
 // Smooth transitions
 @mixin transition($property: all) {

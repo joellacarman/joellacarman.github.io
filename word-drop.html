@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Word Drop</title>
+<meta name="claude:search" content="An animation of five words dropping into a stack with a physical bounce, then being shoved sideways by a sixth word that slides in from the left. Built with plain HTML and Motion. A control panel lets you tweak gravity, bounciness, timing, easing and final positions. Similar to a kinetic typography demo.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+    --stage:#e9edf5; --panel:#ffffffee; --ink:#1b2236; --muted:#5d6785; --line:#cfd6e6; --accent:#3b5bdb;
+    color-scheme:light dark;
+  }
+  @media (prefers-color-scheme:dark){ :root:not([data-theme="light"]){
+    --stage:#0f1524; --panel:#1a2238ee; --ink:#e8ecf8; --muted:#97a2c4; --line:#2e3a5c; --accent:#8da2ff; } }
+  :root[data-theme="dark"]{ --stage:#0f1524; --panel:#1a2238ee; --ink:#e8ecf8; --muted:#97a2c4; --line:#2e3a5c; --accent:#8da2ff; }
+  html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%}
+  body{margin:0;height:100%;background:var(--stage);color:var(--ink);font:14px/1.4 "Bricolage Grotesque",system-ui,sans-serif;overflow:hidden}
+  #stage{position:fixed;inset:0}
+  #stage{overflow:hidden}
+  .card{position:absolute;left:50%;top:50%;display:flex;align-items:center;justify-content:center;white-space:nowrap;
+    font-weight:800;color:#14192b;will-change:transform;user-select:none}
+  #floor{position:absolute;left:0;right:0;height:2px;background:var(--line)}
+  #panel{position:fixed;right:12px;top:calc(12px + env(safe-area-inset-top,0px));width:230px;max-width:calc(100vw - 24px);max-height:calc(100% - 90px);overflow:auto;
+    background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px;backdrop-filter:blur(8px)}
+  #panel summary{cursor:pointer;font-weight:800}
+  .row{display:grid;grid-template-columns:1fr auto;gap:0 8px;margin-top:8px}
+  .row span:last-child{color:var(--muted);font-variant-numeric:tabular-nums}
+  .row input{grid-column:1/3;width:100%;accent-color:var(--accent)}
+  button{margin-top:12px;width:100%;padding:8px;border:0;border-radius:8px;background:var(--accent);color:#fff;font:inherit;font-weight:800;cursor:pointer}
+  #msg{position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));color:var(--muted)}
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<div id="panel"><details open><summary>Animation settings</summary><div id="rows"></div><button id="replay">Replay</button></details></div>
+<div id="msg">Click the stage to replay</div>
+
+<script src="https://cdn.jsdelivr.net/npm/motion@11.18.2/dist/motion.js"></script>
+<script>
+/* ============================================================
+   CONFIG: everything adjustable lives here (also exposed in the panel).
+   Stack words are listed BOTTOM to TOP.
+   ============================================================ */
+const CONFIG = {
+  words:   ['GRAVITY', 'WEIGHT', 'BOUNCE', 'SETTLE', 'THUD'],
+  colors:  ['#ff6b57', '#ffb43b', '#33c98f', '#4aa3ff', '#b27bff'],
+  hitter:  'IMPACT', hitterColor: '#f4f6ff', hitterTextColor: '#1b2236',
+
+    // Drop (physics-style bounce)
+  dropFromY: 8.5,        // world units above the floor row the words start from
+  gravity: 24,         // higher = faster fall
+  restitution: 0.03,   // 0..0.8  bounciness (fraction of speed kept per bounce)
+  bounces: 2,          // number of rebounds simulated
+  dropStagger: 0.45,   // seconds between each word being released
+
+  // Side hit
+  hitRow: 2,           // which stack row (0 = bottom) gets struck
+  hitDelay: 0,       // pause after the last word lands
+  hitterStartX: -16,
+  approachDuration: 0.5,
+  approachEase: [0.7, 0, 0.9, 0.6],      // accelerating, like swinging into the stack
+  settleDuration: 0.65,
+  settleEase: [0.16, 1, 0.3, 1],         // fast shove, long soft settle (cubic-bezier)
+  reactStagger: 0,  // extra delay per row of distance from the hit row
+
+
+
+  // Predefined final resting places (same order as words, bottom to top)
+  targets: [
+    { x:  1.4, rot: -0.02 },
+    { x:  2.4, rot:  0.03 },
+    { x:  0.8, rot: -0.04 },
+    { x:  2.0, rot:  0.02 },
+    { x:  1.1, rot: -0.03 },
+  ],
+  hitterFinalX: null,  // null = auto (sits flush against the hit row), or a number
+
+  // Layout
+  cardHeight: 1.1, gap: 0.08, floorY: -3.6,
+};
+
+// Panel sliders: [key, label, min, max, step]
+const SLIDERS = [
+  ['dropFromY','Drop height',3,14,0.5], ['gravity','Gravity',10,80,1], ['restitution','Bounciness',0,0.8,0.01],
+  ['bounces','Bounces',1,5,1], ['dropStagger','Drop stagger (s)',0.1,1,0.05], ['hitRow','Hit row',0,4,1],
+  ['hitDelay','Hit delay (s)',0,2,0.05], ['approachDuration','Approach (s)',0.2,1.5,0.05],
+  ['settleDuration','Settle (s)',0.3,3,0.05], ['reactStagger','Reaction stagger (s)',0,0.3,0.01],
+];
+
+/* ---------- Motion ---------- */
+const animate = window.Motion && window.Motion.animate;
+if (!animate) document.getElementById('msg').textContent = 'Motion failed to load.';
+
+/* ---------- Stage ---------- */
+// World units: x right, y up, origin at stage centre. 1 unit = U pixels.
+const host = document.getElementById('stage');
+let U = 60;
+const floorEl = Object.assign(document.createElement('div'), { id:'floor' });
+host.appendChild(floorEl);
+
+function place(el){                       // write world position/rotation to the element
+  const { x, y, rot } = el._s;
+  el.style.transform = `translate(-50%,-50%) translate(${x*U}px,${-y*U}px) rotate(${rot}rad)`;
+}
+function layout(){
+  U = Math.min(host.clientHeight / 12, host.clientWidth / 12);
+  floorEl.style.top = `calc(50% - ${CONFIG.floorY*U}px)`;
+  [...cards, hitter].filter(Boolean).forEach(el => {
+    el.style.height = CONFIG.cardHeight*U + 'px'; el.style.padding = `0 ${0.45*U}px`;
+    el.style.borderRadius = 0.16*U + 'px'; el.style.fontSize = 0.62*U + 'px';
+    el.userData = { halfW: el.offsetWidth / U / 2 };
+    place(el);
+  });
+}
+addEventListener('resize', layout);
+
+/* ---------- Word cards ---------- */
+function makeCard(text, bg, fg){
+  const el = document.createElement('div');
+  el.className = 'card'; el.textContent = text; el.style.background = bg; if (fg) el.style.color = fg;
+  el._s = { x:0, y:100, rot:0 }; host.appendChild(el); return el;
+}
+
+let cards = [], hitter = null;
+function build(){
+  [...cards, hitter].forEach(el => el && el.remove());
+  cards = CONFIG.words.map((t,i) => makeCard(t, CONFIG.colors[i % CONFIG.colors.length]));
+  hitter = makeCard(CONFIG.hitter, CONFIG.hitterColor, CONFIG.hitterTextColor);
+  layout();
+}
+const restY = i => CONFIG.floorY + CONFIG.cardHeight/2 + i*(CONFIG.cardHeight + CONFIG.gap) + 0.03;
+const set = (el, p) => { Object.assign(el._s, p); place(el); };
+
+/* ---------- Bounce easing: piecewise parabolas, built from physics ---------- */
+// Returns { ease(t), total } where total = duration in units of the first fall time.
+function bounceEase(e, n){
+  const segs = [{ d:1 }];                                  // initial fall, duration 1
+  for (let k=1; k<=n; k++) segs.push({ d:2*Math.pow(e,k), peak:Math.pow(e,2*k) });
+  const total = segs.reduce((s,g) => s+g.d, 0);
+  return { total, ease(t){
+    let T = t*total;
+    if (T <= 1) return T*T;                                // free fall: progress ~ t^2
+    T -= 1;
+    for (let k=1; k<=n; k++){
+      const g = segs[k]; if (T <= g.d){ const u = T/g.d; return 1 - g.peak*4*u*(1-u); } T -= g.d;
+    }
+    return 1;
+  }};
+}
+
+/* ---------- Sequence ---------- */
+let runId = 0;
+async function play(){
+  if (!animate) return;
+  const id = ++runId, alive = () => id === runId;
+  build();
+  cards.forEach(c => set(c, { x:0, y:100, rot:0 }));
+  set(hitter, { x:CONFIG.hitterStartX, y:restY(CONFIG.hitRow), rot:0 });
+  const sleep = s => new Promise(r => setTimeout(r, s*1000));
+
+  // 1. Drops, bottom first, each with its own bounce
+  const { ease, total } = bounceEase(CONFIG.restitution, CONFIG.bounces);
+  const drops = cards.map((card, i) => {
+    const rest = restY(i), start = rest + CONFIG.dropFromY;
+    const fall = Math.sqrt(2*(start-rest)/CONFIG.gravity);       // t = sqrt(2h/g)
+    return animate(0, 1, {
+      delay: i*CONFIG.dropStagger, duration: fall*total, ease,
+      onUpdate: v => { if (alive()) set(card, { y: rest + (start-rest)*(1-v) }); },
+    });
+  });
+  await Promise.all(drops); if (!alive()) return;
+  await sleep(CONFIG.hitDelay); if (!alive()) return;
+
+  // 2. Hitter approaches the hit row and makes contact
+  const row = CONFIG.hitRow, hitCard = cards[row];
+  const contactX = hitCard._s.x - hitCard.userData.halfW - hitter.userData.halfW;
+  await animate(CONFIG.hitterStartX, contactX, {
+    duration: CONFIG.approachDuration, ease: CONFIG.approachEase,
+    onUpdate: v => { if (alive()) set(hitter, { x:v }); },
+  });
+  if (!alive()) return;
+
+  // 3. Shove: every word eases to its predefined place; hitter follows to its own
+  const tgt = CONFIG.targets;
+  cards.forEach((card, i) => {
+    const t = tgt[i % tgt.length], delay = Math.abs(i-row)*CONFIG.reactStagger;
+    animate(0, 1, {
+      delay, duration: CONFIG.settleDuration, ease: CONFIG.settleEase,
+      onUpdate: v => { if (alive()) set(card, { x:t.x*v, rot:t.rot*v }); },
+    });
+  });
+  const hitFinal = CONFIG.hitterFinalX ?? (tgt[row % tgt.length].x - hitCard.userData.halfW - hitter.userData.halfW - 0.08);
+  animate(contactX, hitFinal, {
+    duration: CONFIG.settleDuration*0.85, ease: CONFIG.settleEase,
+    onUpdate: v => { if (alive()) set(hitter, { x:v }); },
+  });
+}
+
+/* ---------- Panel ---------- */
+const rows = document.getElementById('rows');
+SLIDERS.forEach(([key, label, min, max, step]) => {
+  const d = document.createElement('div'); d.className = 'row';
+  d.innerHTML = `<span>${label}</span><span>${CONFIG[key]}</span><input type="range" min="${min}" max="${max}" step="${step}" value="${CONFIG[key]}">`;
+  const input = d.querySelector('input'), out = d.children[1];
+  input.addEventListener('input', () => { CONFIG[key] = +input.value; out.textContent = input.value; });
+  input.addEventListener('change', play);
+  rows.appendChild(d);
+});
+document.getElementById('replay').onclick = play;
+host.addEventListener('click', play);
+
+/* ---------- Go ---------- */
+layout();
+(document.fonts && document.fonts.load ? document.fonts.load('800 100px "Bricolage Grotesque"').catch(()=>{}) : Promise.resolve()).then(play);
+</script>
+</body>
+</html>

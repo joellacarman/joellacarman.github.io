@@ -1,70 +1,52 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { OPENER_CONFIG, playOpener, applyWordFinalState } from './openerAnimation';
 import { useHeader } from '../context/HeaderContext';
 import './Header.scss';
 
-const words = [
-  {
-    text: 'design',
-    start: [710, 276],
-    startMobile: [183, 286],
-    desktop: [855, 287],
-    mobile: [202, 276],
-  },
-  {
-    text: 'editorial',
-    start: [716, 365],
-    startMobile: [185, 332],
-    desktop: [743, 372],
-    mobile: [175, 319],
-  },
-  {
-    text: 'web dev',
-    start: [716, 450],
-    startMobile: [185, 375],
-    desktop: [960, 438],
-    mobile: [252, 470],
-  },
-  {
-    text: 'motion graphics',
-    start: [716, 535],
-    startMobile: [185, 416],
-    desktop: [979, 522],
-    mobile: [213, 426],
-  },
-  {
-    text: 'data',
-    start: [740, 630],
-    startMobile: [185, 460],
-    desktop: [944, 607],
-    mobile: [152, 509],
-  },
-];
+const { words } = OPENER_CONFIG;
 
-const openerReturnScrollBuffer = 120;
+const openerReturnScrollBuffer = 200;
+
 
 export function Header({ publications, isFontListLoaded, onPublicationSelect }) {
   const headerRef = useRef(null);
   const headerNameRef = useRef(null);
   const openerNameRef = useRef(null);
-  const webDevWordRef = useRef(null);
+  const openerWordRefs = useRef([]);
+  const openerWordAnimationsRef = useRef([]);
+  const openerNameAnimationRef = useRef(null);
+  const openerAnimationRunRef = useRef(0);
   const scrollTransitionTimeoutRef = useRef(null);
   const contentTransitionTimeoutRef = useRef(null);
-  const wordScatterFrameRef = useRef(null);
   const returnNameFrameRef = useRef(null);
-  const wordScatterStartedRef = useRef(false);
   const returnNameToOpenerRef = useRef(false);
   const hasScrolledRef = useRef(false);
   const topScrollAccumulatorRef = useRef(0);
   const lastTouchYRef = useRef(null);
   const contentTransitionInProgressRef = useRef(false);
   const lockedScrollPositionRef = useRef(null);
-  const { setHeaderHeight } = useHeader();
+  const { setHeaderHeight, closeLightbox } = useHeader();
   const [hasScrolled, setHasScrolled] = useState(false);
   const [showSiteHeader, setShowSiteHeader] = useState(false);
-  const [layoutSettled, setLayoutSettled] = useState(false);
   const [nameTransform, setNameTransform] = useState(null);
   const [nameEntranceComplete, setNameEntranceComplete] = useState(false);
   const [showOpenerName, setShowOpenerName] = useState(true);
+
+  const setOpenerWordsToFinalPositions = () => {
+    applyWordFinalState(
+      openerWordRefs.current,
+      window.matchMedia('(max-width: 1015px)').matches,
+    );
+  };
+
+  const handlePublicationSelect = (publicationId) => {
+    if (closeLightbox()) {
+      window.requestAnimationFrame(() => onPublicationSelect(publicationId));
+      return;
+    }
+
+    onPublicationSelect(publicationId);
+  };
 
   const getNameTransform = (sourceElement = openerNameRef.current) => {
     const targetElement = headerNameRef.current;
@@ -129,6 +111,56 @@ export function Header({ publications, isFontListLoaded, onPublicationSelect }) 
   useEffect(() => {
     if (!isFontListLoaded) return undefined;
 
+    const runId = openerAnimationRunRef.current + 1;
+    openerAnimationRunRef.current = runId;
+    const isCurrentRun = () => openerAnimationRunRef.current === runId;
+    const isMobile = window.matchMedia('(max-width: 1015px)').matches;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const name = openerNameRef.current;
+
+    if (reducedMotion) {
+      setOpenerWordsToFinalPositions();
+      setNameEntranceComplete(true);
+      return () => {
+        if (openerAnimationRunRef.current === runId) openerAnimationRunRef.current += 1;
+      };
+    }
+
+    const opener = playOpener({
+      wordEls: openerWordRefs.current,
+      nameEl: name,
+      isMobile,
+    });
+    openerWordAnimationsRef.current = [opener]; // your scroll/cleanup code calls .complete() on this
+    opener.finished.then((ranToEnd) => {
+      if (!isCurrentRun() || !ranToEnd) return;
+      name.style.left = '';
+      name.style.opacity = '';
+      openerWordAnimationsRef.current = [];
+      setOpenerWordsToFinalPositions();
+      setNameEntranceComplete(true);
+    });
+
+    return () => {
+      if (openerAnimationRunRef.current === runId) openerAnimationRunRef.current += 1;
+      openerWordAnimationsRef.current.forEach((animation) => animation.complete());
+      openerWordAnimationsRef.current = [];
+      openerNameAnimationRef.current?.complete();
+      openerNameAnimationRef.current = null;
+    };
+  }, [isFontListLoaded]);
+
+  useEffect(() => {
+    if (!isFontListLoaded || (!nameEntranceComplete && !hasScrolled)) return undefined;
+
+    const updateWordPositions = () => setOpenerWordsToFinalPositions();
+    window.addEventListener('resize', updateWordPositions);
+    return () => window.removeEventListener('resize', updateWordPositions);
+  }, [hasScrolled, isFontListLoaded, nameEntranceComplete]);
+
+  useEffect(() => {
+    if (!isFontListLoaded) return undefined;
+
     const finishContentTransition = () => {
       contentTransitionInProgressRef.current = false;
       lockedScrollPositionRef.current = null;
@@ -168,9 +200,7 @@ export function Header({ publications, isFontListLoaded, onPublicationSelect }) 
         topScrollAccumulatorRef.current = 0;
         window.clearTimeout(scrollTransitionTimeoutRef.current);
         window.clearTimeout(contentTransitionTimeoutRef.current);
-        window.cancelAnimationFrame(wordScatterFrameRef.current);
         window.cancelAnimationFrame(returnNameFrameRef.current);
-        wordScatterFrameRef.current = null;
         returnNameFrameRef.current = null;
         scrollTransitionTimeoutRef.current = null;
         contentTransitionTimeoutRef.current = null;
@@ -189,11 +219,16 @@ export function Header({ publications, isFontListLoaded, onPublicationSelect }) 
       window.cancelAnimationFrame(returnNameFrameRef.current);
       returnNameFrameRef.current = null;
       returnNameToOpenerRef.current = false;
-      openerNameRef.current?.getAnimations().forEach((animation) => animation.finish());
-      window.cancelAnimationFrame(wordScatterFrameRef.current);
-      wordScatterFrameRef.current = null;
-      wordScatterStartedRef.current = true;
-      setLayoutSettled(true);
+      openerAnimationRunRef.current += 1;
+      openerWordAnimationsRef.current.forEach((animation) => animation.complete());
+      openerWordAnimationsRef.current = [];
+      openerNameAnimationRef.current?.complete();
+      openerNameAnimationRef.current = null;
+      setOpenerWordsToFinalPositions();
+      if (openerNameRef.current) {
+        openerNameRef.current.style.left = '';
+        openerNameRef.current.style.opacity = '';
+      }
       setNameEntranceComplete(true);
 
       hasScrolledRef.current = true;
@@ -281,7 +316,6 @@ export function Header({ publications, isFontListLoaded, onPublicationSelect }) 
       window.removeEventListener('touchmove', handleTopTouchMove);
       window.clearTimeout(scrollTransitionTimeoutRef.current);
       window.clearTimeout(contentTransitionTimeoutRef.current);
-      window.cancelAnimationFrame(wordScatterFrameRef.current);
       window.cancelAnimationFrame(returnNameFrameRef.current);
       finishContentTransition();
     };
@@ -306,7 +340,7 @@ export function Header({ publications, isFontListLoaded, onPublicationSelect }) 
       >
         <div className="hed-wrapper">
           <h1 className="header-name" ref={headerNameRef}>
-            joella <span>carman</span>
+            joella carman
           </h1>
           <nav className="nav">
             {publications.map((pub) => {
@@ -315,7 +349,7 @@ export function Header({ publications, isFontListLoaded, onPublicationSelect }) 
                 <div
                   key={pub.id}
                   className="publication-section publication-name"
-                  onClick={() => onPublicationSelect(pub.id)}
+                  onClick={() => handlePublicationSelect(pub.id)}
                 >
                   {pub.name}
                 </div>
@@ -332,14 +366,16 @@ export function Header({ publications, isFontListLoaded, onPublicationSelect }) 
           }`}
         >
           <div
-            className={`header-opener__stage ${layoutSettled ? 'header-opener__stage--settled' : ''}`}
+            className="header-opener__stage"
           >
             <div className="header-opener__words">
               {words.map((word, index) => (
                 <span
                   className="header-opener__word"
                   key={word.text}
-                  ref={word.text === 'web dev' ? webDevWordRef : undefined}
+                  ref={(element) => {
+                    openerWordRefs.current[index] = element;
+                  }}
                   style={{ ...getWordStyle(word), '--word-index': index }}
                   aria-hidden="true"
                 >
@@ -350,72 +386,10 @@ export function Header({ publications, isFontListLoaded, onPublicationSelect }) 
             {showOpenerName && (
               <span
                 className={`header-opener__name ${
-                  nameEntranceComplete ? 'header-opener__name--settled' : ''
+                  nameEntranceComplete ? 'header-opener__name--visible' : ''
                 }`}
                 ref={openerNameRef}
                 style={nameTransform ? { transform: nameTransform } : undefined}
-                onAnimationStart={(event) => {
-                  if (event.animationName !== 'opener-name-enter') return;
-
-                  window.cancelAnimationFrame(wordScatterFrameRef.current);
-                  wordScatterStartedRef.current = false;
-                  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-                    wordScatterStartedRef.current = true;
-                    setLayoutSettled(true);
-                    return;
-                  }
-
-                  const textRangeRect = (element, start, end) => {
-                    const textNode = element?.firstChild;
-                    if (!textNode || textNode.nodeType !== Node.TEXT_NODE) return null;
-
-                    const range = document.createRange();
-                    range.setStart(textNode, start);
-                    range.setEnd(textNode, end);
-                    return range.getBoundingClientRect();
-                  };
-                  const checkLetterContact = () => {
-                    const name = openerNameRef.current;
-                    const webDev = webDevWordRef.current;
-                    const nameLetter = name
-                      ? textRangeRect(name, name.textContent.length - 1, name.textContent.length)
-                      : null;
-                    const webDevLetter = webDev ? textRangeRect(webDev, 0, 1) : null;
-
-                    if (nameLetter && webDevLetter) {
-                      const verticalOverlap = Math.min(nameLetter.bottom, webDevLetter.bottom)
-                        - Math.max(nameLetter.top, webDevLetter.top);
-                      const horizontalGap = Math.max(
-                        webDevLetter.left - nameLetter.right,
-                        nameLetter.left - webDevLetter.right,
-                        0,
-                      );
-console.log('verticalOverlap:', verticalOverlap, 'horizontalGap:', horizontalGap)
-                      if (verticalOverlap > 0 && horizontalGap <= 2) {
-                        
-                        wordScatterStartedRef.current = true;
-                        setLayoutSettled(true);
-                        debugger
-                        wordScatterFrameRef.current = null;
-                        return;
-                      }
-                    }
-
-                    if (!wordScatterStartedRef.current) {
-                      wordScatterFrameRef.current = window.requestAnimationFrame(checkLetterContact);
-                    }
-                  };
-
-                  wordScatterFrameRef.current = window.requestAnimationFrame(checkLetterContact);
-                }}
-                onAnimationEnd={(event) => {
-                  if (event.animationName !== 'opener-name-enter') return;
-                  window.cancelAnimationFrame(wordScatterFrameRef.current);
-                  wordScatterFrameRef.current = null;
-                  wordScatterStartedRef.current = true;
-                  setNameEntranceComplete(true);
-                  setLayoutSettled(true);
-                }}
                 aria-hidden="true"
               >
                 joella carman

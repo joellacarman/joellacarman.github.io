@@ -13,7 +13,7 @@
   position: sticky;
   top: 0;
   transition: opacity 0.55s ease;
-  z-index: 10;
+  z-index: 1001;
 
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -117,35 +117,25 @@
   }
 
   &__word {
-    animation: opener-word-enter 0.8s both;
     color: #5d7a19;
     font-family: 'GregamTightOrigins';
     font-size: 120px;
     left: var(--word-start-x);
     line-height: 1;
-    opacity: 1;
+    opacity: 0;
     position: absolute;
     top: var(--word-start-y);
     transform: translate(-50%, -50%);
-    transition: left 0.9s cubic-bezier(0.16, 1, 0.3, 1),
-      top 0.9s cubic-bezier(0.16, 1, 0.3, 1);
     white-space: nowrap;
-
-    @for $i from 0 through 4 {
-      &:nth-child(#{$i + 1}) {
-        animation-delay: #{$i * 0.08}s;
-        transition-delay: #{$i * 0.045}s;
-      }
-    }
   }
 
   &__name {
-    animation: opener-name-enter 0.8s 1s cubic-bezier(0.16, 1, 0.3, 1) both;
     color: #f4f4f4;
     font-family: 'GregamTightOrigins';
     font-size: 146px;
     left: 35.31%;
     line-height: 1;
+    opacity: 0;
     position: absolute;
     text-align: center;
     top: 45.04%;
@@ -155,8 +145,8 @@
     white-space: nowrap;
   }
 
-  &__name--settled {
-    animation: none;
+  &__name--visible {
+    opacity: 1;
   }
 
   &__portfolio {
@@ -223,46 +213,6 @@
 
 }
 
-.header-opener__stage--settled {
-  .header-opener__word {
-    left: var(--word-desktop-x);
-    top: var(--word-desktop-y);
-
-  }
-}
-
-@keyframes opener-word-enter {
-  from {
-    opacity: 0;
-    translate: 0 -30px;
-  }
-
-  to {
-    opacity: 1;
-    translate: 0 0;
-  }
-}
-
-@keyframes opener-name-enter {
-  0% {
-    opacity: 0;
-    translate: -20vw 0;
-    scale: 1;
-  }
-
-  // 66% {
-  //   opacity: 1;
-  //   translate: 3vw 0;
-  //   scale: 1.01;
-  // }
-
-  100% {
-    translate: 0 0;
-    scale: 1;
-  }
-
-}
-
 @keyframes opener-portfolio-enter {
   from {
     opacity: 0;
@@ -321,18 +271,9 @@
       width: 390px;
     }
 
-    &__stage:not(.header-opener__stage--settled) {
-      .header-opener__word {
-        left: var(--word-start-mobile-x);
-        top: var(--word-start-mobile-y);
-      }
-    }
-
-    &__stage--settled {
-      .header-opener__word {
-        left: var(--word-mobile-x);
-        top: var(--word-mobile-y);
-      }
+    &__word {
+      left: var(--word-start-mobile-x);
+      top: var(--word-start-mobile-y);
     }
 
     &__word {

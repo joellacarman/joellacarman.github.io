@@ -127,6 +127,9 @@
           "id": "fdic",
           "title": "Silicon Valley Bank failure",
           "publicationId": "nbc",
+          "content": [
+            "This graphic explains how FDIC insurance works generally and the exception made for Silicon Valley Bank. I created the icons and enjoyed breaking the (piggy) bank."
+          ],
           "images": [
             "fdic.webp",
             "bank-failure.webp"
@@ -135,12 +138,15 @@
           "articleUrl": "https://www.nbcnews.com/data-graphics/fdic-bank-collapse-deposit-insurance-rcna75066",
           "category": "graphics",
           "caption": "TKTKT",
-          "lightboxReady": false
+          "lightboxReady": true
         },
         {
           "id": "election-deniers",
           "title": "Election deniers",
           "publicationId": "nbc",
+          "content": [
+            "At NBC News, I sat in on morning meetings for the politics desk and was able to pitch this graphic at that meeting. I often had graphic ideas in search of a story. Keeping track of freshly elected officials who made statements denying the 2020 result was one."
+          ],
           "images": [
             "election-deniers.webp"
           ],
@@ -148,12 +154,15 @@
           "articleUrl": "https://www.nbcnews.com/politics/2022-election/republicans-denied-questioned-2020-election-on-ballot-rcna55824",
           "category": "graphics",
           "caption": "tktktk",
-          "lightboxReady": false
+          "lightboxReady": true
         },
         {
           "id": "pardon-trump",
           "title": "Who would pardon Trump?",
           "publicationId": "nbc",
+          "content": [
+            "I had long wanted to make a Venn diagram with faces. This story on Republican’s attitudes toward a pardon was a great opportunity."
+          ],
           "images": [
             "pardon-trump.webp"
           ],
@@ -161,7 +170,7 @@
           "articleUrl": "https://www.nbcnews.com/politics/donald-trump/gop-candidates-stand-potential-trump-pardon-rcna90500",
           "category": "graphics",
           "caption": "TK",
-          "lightboxReady": false
+          "lightboxReady": true
         },
         {
           "id": "cme",
@@ -194,11 +203,15 @@
           "id": "mini-truck",
           "title": "Japanese mini-trucks",
           "publicationId": "nbc",
+          "content": [
+            "I had a few opportunities to try my hand at something like technical illustration while at NBC News. I think the blue truck here came out well. I kept a limited selection of line weights, corner radii, and colors to quickly get the right amount of detail.",
+            "Trucks have gotten so much bigger in the last decades, it was tempting to layer up this graphic with comparisons between past and present. I stuck with current vehicles because that’s what these imported kei trucks must share the road with. I used data from the late, great fueleconomy.gov to pick the exact makes and models to represent those sizes."
+          ],
           "role": "illustration",
           "articleUrl": "https://www.nbcnews.com/business/autos/kei-trucks-are-gaining-popularity-us-small-size-low-prices-rcna156653",
           "category": "illustration",
           "caption": "tktkt",
-          "lightboxReady": false,
+          "lightboxReady": true,
           "images": [
             "mini-truck.webp"
           ]
@@ -207,6 +220,9 @@
           "id": "maternal-poverty",
           "title": "Trigger law states & poverty",
           "publicationId": "nbc",
+          "content": [
+            "I love the beeswarm chart for its ability to give the broad picture, as this one does. The pattern emerges quite clearly."
+          ],
           "images": [
             "maternal-poverty.webp"
           ],
@@ -214,7 +230,7 @@
           "articleUrl": "https://www.nbcnews.com/data-graphics/maternal-poverty-levels-higher-abortion-trigger-law-states-rcna35788",
           "category": "graphics",
           "caption": "tktkt",
-          "lightboxReady": false
+          "lightboxReady": true
         },
         {
           "id": "savings",
@@ -233,6 +249,9 @@
           "id": "rockets",
           "title": "New rockets",
           "publicationId": "nbc",
+          "content": [
+            "These days I think this graphic would more commonly be made in Blendr, but I built it entirely in Illustrator. I am working on Blendr/THREE and 3D generally, but this one was much admired and I was asked to repeat the idea for a later story."
+          ],
           "images": [
             "rockets.webp"
           ],
@@ -240,12 +259,16 @@
           "articleUrl": "https://www.nbcnews.com/specials/failure-to-launch/index.html",
           "category": "illustration",
           "caption": "It’s not 3D but people liked it anyway.",
-          "lightboxReady": false
+          "lightboxReady": true
         },
         {
           "id": "jet",
           "title": "‘Covid Confession’ icons",
           "publicationId": "nbc",
+          "content": [
+            "Trying to work in someone else's style is a fun challenge and a great way to learn. I had this opportunity with “Covid Confessions”, a reader callout that the data graphics team published long before I joined.",
+            "By 2022, the pandemic had changed enough that the “confessions” didn’t fit the old categories. We needed new icons and I was assigned the task. Is it easy to tell which ones are mine?"
+          ],
           "images": [
             "covid-jet.webp"
           ],
@@ -253,12 +276,15 @@
           "articleUrl": "https://www.nbcnews.com/data-graphics/coronavirus-confessions-share-anonymous-stories-time-covid-19-rcna24133",
           "category": "illustration",
           "caption": "TK tktkktkt",
-          "lightboxReady": false
+          "lightboxReady": true
         },
         {
           "id": "pickleball",
           "title": "Pickleball explainer",
           "publicationId": "nbc",
+          "content": [
+            "This graphic ran with a data story on the rise of pickleball. I created the illustrations and worked on captions."
+          ],
           "images": [
             "pickleball.webp"
           ],
@@ -341,6 +367,9 @@
           "id": "dem-ideology",
           "title": "Dems shifted left",
           "publicationId": "cnn-others",
+          "content": [
+            "I will always be proud of using the donkey silhouette to represent the average Democrat in this graphic. Like many in news graphics, I have cut out my share of heads and placed them upon circles. I got a lot of satisfaction from this one, placing the ears just over the curve."
+          ],
           "images": [
             "sm_enten-dem-cand-ideology.webp"
           ],
@@ -349,26 +378,35 @@
           "category": "graphics",
           "caption": "TKTKTK",
           "specificPub": "cnn",
-          "lightboxReady": false
+          "lightboxReady": true
         },
         {
           "id": "debate",
           "title": "Who qualified to debate?",
           "publicationId": "cnn-others",
+          "content": [
+            "Way back in 2019, the rules to qualify for the Democratic debates went through a few changes and struck many as complicated. I was assigned to make a chart showing which candidates in the massive field would qualify. I tried to offer detail and simplicity at the same time, for example by listing the number of funders but leaving off the blue box of success if the count wasn’t over the threshold."
+          ],
           "images": [
-            "debate-qualified-sm.webp"
+            "debate-qualified-sm.webp",
+            "dem-19-debate-1.webp",
+            "dem-19-debate-2.webp",
+            "dem-19-debate-3.webp"
           ],
           "role": "design | dev (d3)",
           "articleUrl": "https://www.cnn.com/2019/05/09/politics/democratic-primary-debates-tracking-qualifications-polling-fundraising/index.html",
           "category": "graphics",
           "caption": "TKTKTK",
           "specificPub": "cnn",
-          "lightboxReady": false
+          "lightboxReady": true
         },
         {
           "id": "trumpg20",
           "title": "Trump at the G20",
           "publicationId": "cnn-others",
+          "content": [
+            "Once in a while when the normal photo illustration person was off I took a turn at collage. I like the solution of jaunty geometric cuts to place these outlined people on the page in an organic way."
+          ],
           "images": [
             "trump-putin-xi.webp"
           ],
@@ -377,12 +415,16 @@
           "category": "graphics",
           "caption": "TKTKTK",
           "specificPub": "cnn",
-          "lightboxReady": false
+          "lightboxReady": true
         },
         {
           "id": "cand-ages",
           "title": "Age range of the candidates",
           "publicationId": "cnn-others",
+          "content": [
+            "The first millennial ran for president in 2020. At the same time, another candidate was in his 70s. This graphic shows that diversity and highlights when each person turned or would turn 70–then more of a novel thing for presidents.",
+            "I was able to get a lot of comparisons together here, one of the things that makes a successful graphic. It was adapted and recreated for another story after I left CNN, something I always take as a compliment."
+          ],
           "images": [
             "pres-cand-age-sm.webp"
           ],
@@ -391,12 +433,15 @@
           "category": "graphics",
           "caption": "TKTKTK",
           "specificPub": "cnn",
-          "lightboxReady": false
+          "lightboxReady": true
         },
         {
           "id": "women-in-congress",
           "title": "Women in Congress",
           "publicationId": "cnn-others",
+          "content": [
+            "The dots on this chart do a good job of showing proportionality. Now that I’m older and wiser I would make the “newly elected” shade a lot more different from the other, but I think this is still eye-catching and informative."
+          ],
           "images": [
             "women-in-congress-sm.webp"
           ],
@@ -405,12 +450,15 @@
           "category": "graphics",
           "caption": "TKTKTK",
           "specificPub": "cnn",
-          "lightboxReady": false
+          "lightboxReady": true
         },
         {
           "id": "housing-first",
           "title": "Housing first",
           "publicationId": "cnn-others",
+          "content": [
+            "I created a number of illustrations for projects at the Urban Institute. I think this one was my best. Working with John Wehmann was fantastic. He gave great direction that always made the work better and made you smile."
+          ],
           "images": [
             "denver-hed-sm.webp"
           ],
@@ -420,7 +468,7 @@
           "caption": "TKTKTK",
           "specificPub": "The Urban Institute",
           "hide": false,
-          "lightboxReady": false
+          "lightboxReady": true
         },
         {
           "id": "recruit",
@@ -439,6 +487,9 @@
           "id": "cake",
           "title": "It’s your birthday",
           "publicationId": "cnn-others",
+          "content": [
+            "I drew this cake and had it printed on koozies for my mother’s birthday. I still have some extras in the basement if you want one."
+          ],
           "images": [
             "cake.webp"
           ],
@@ -447,7 +498,7 @@
           "category": "graphics",
           "caption": "TKTKTK",
           "specificPub": "Personal project",
-          "lightboxReady": false
+          "lightboxReady": true
         },
         {
           "id": "impressions",
@@ -467,6 +518,9 @@
           "id": "mask-chain",
           "title": "Mask chain",
           "publicationId": "cnn-others",
+          "content": [
+            "Who among us did not draw a few surgical masks during the pandemic?"
+          ],
           "images": [
             "mask-chain.webp"
           ],
@@ -475,12 +529,15 @@
           "category": "graphics",
           "caption": "TKTKTK",
           "specificPub": "Personal project",
-          "lightboxReady": false
+          "lightboxReady": true
         },
         {
           "id": "pood",
-          "title": "Thanks for stopping by",
+          "title": "Cheers!",
           "publicationId": "cnn-others",
+          "content": [
+            "Thanks for stopping by! It’s been a pleasure having you on my website."
+          ],
           "images": [
             "pood.webp"
           ],
@@ -489,7 +546,7 @@
           "category": "graphics",
           "caption": "TKTKTK",
           "specificPub": "Personal project",
-          "lightboxReady": false
+          "lightboxReady": true
         }
       ]
     }
