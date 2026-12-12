@@ -1,4 +1,4 @@
-@import '../_variables.scss';
+@use '../_variables' as *;
 
 .image-grid-container {
   @include flex-column;

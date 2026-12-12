@@ -1,4 +1,4 @@
-@import '../_variables.scss';
+@use '../_variables' as *;
 
 .header {
   align-items: baseline;

@@ -1,5 +1,5 @@
-@import './_variables.scss';
-@import './_fonts.scss';
+@use './_variables' as *;
+@use './_fonts' as *;
 
 :root {
   color-scheme: light dark;
