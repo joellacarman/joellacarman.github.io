@@ -27,11 +27,11 @@ export const OPENER_CONFIG = {
 
   drop: {
     topY: 100,       // px: height the words fall from. Keep it above the top edge so they enter from off-screen
-    gravity: 600,    // px/s^2. Higher = faster, snappier fall
+    gravity: 200,    // px/s^2. Higher = faster, snappier fall
     restitution: 0.1, // 0 = dead thud, 0.4 = lively, 0.7 = rubber ball
     bounces: 0,       // rebounds simulated
     stagger: 0.3,     // seconds between each word being released
-    fadeStart: 0.79,  // fraction of the fall (0 = release point, 1 = landing) where the fade begins
+    fadeStart: 0.79999,  // fraction of the fall (0 = release point, 1 = landing) where the fade begins
     fadeEnd: 0.8,     // fraction where the word is fully visible
   },
 

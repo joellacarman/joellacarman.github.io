@@ -45,7 +45,9 @@
     position: relative;
     text-transform: lowercase;
     top: 6px;
+    left: -1px;
     opacity: 0;
+    text-shadow: 1px 1px 2px #000000;
     transition: opacity 0.4s ease;
     white-space: nowrap;
   }
@@ -296,6 +298,12 @@
     &__scroll {
       bottom: 4%;
     }
+  }
+}
+
+@media (max-width: 760px){
+  .header-name {
+    padding-left: 20px;
   }
 }
 
