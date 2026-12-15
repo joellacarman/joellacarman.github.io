@@ -155,6 +155,27 @@ const publicationData = [
         role: 'dev (d3)',
         articleUrl: 'https://www.nbcnews.com/data-graphics/maternal-poverty-levels-higher-abortion-trigger-law-states-rcna35788'
       },
+           {
+        id: 'senate',
+        date: 'Oct. 3, 2022',
+        title: 'Senate What If',
+        category: 'games',
+        content: [
+          'I designed this piece in response to a simple, three-part brief:',
+          'Convey to the reader which seats are up for grabs in the midterms.',
+          'Convey which way a seat currently leans.',
+          'Let the reader assign those seats to either party and see how the balance of power changes.',
+          'I saw a way to elegantly knock out all three of these using a beeswarm chart. The ability to show clustered data made it a natural way to visualize political leanings, even the mix of categorical (Cook ratings) and continuous (win margins) we had here. Using it as interface seemed interesting and elegant.',
+          'Because it is a novel way to make selections, we tested the idea of a clickable beeswarm and were pleased to see we weren’t confusing people. For good measure, I added a little more shadow to the circles to help them feel button-y, especially on mobile.',
+          'We also worked with accessibility experts to make the game playable for more users. We were able to test the site and implement feedback from real people about the assistive-device experience. All together, this took a considerable amount of development time, probably 1/4 overall, and was a great learning experience. I’ve been in thousands of conversations about accessibility but this was the first time I worked on a project that really implemented it. I’m thankful to have had the opportunity.',
+        ],
+        publicationId: 'nbc',
+        images: ['senate.webp'],
+        detailImgs: ['ph_senate-game.png', 'senate-game.png'],
+        caption: 'TK tktkktkt',
+        role: 'design, dev (d3)',
+        articleUrl: 'https://www.nbcnews.com/politics/2022-election/senate-what-if-2022-rcna50037'
+      },
       {
         id: 'savings',
         title: 'Inflation & your savings',
@@ -204,27 +225,7 @@ const publicationData = [
         role: 'illustation',
         articleUrl: 'https://www.nbcnews.com/data-graphics/pickleball-fastest-growing-sport-pandemic-rcna24620'
       },
-      {
-        id: 'senate',
-        date: 'Oct. 3, 2022',
-        title: 'Senate What If',
-        category: 'games',
-        content: [
-          'I designed this piece in response to a simple, three-part brief:',
-          'Convey to the reader which seats are up for grabs in the midterms.',
-          'Convey which way a seat currently leans.',
-          'Let the reader assign those seats to either party and see how the balance of power changes.',
-          'I saw a way to elegantly knock out all three of these using a beeswarm chart. The ability to show clustered data made it a natural way to visualize political leanings, even the mix of categorical (Cook ratings) and continuous (win margins) we had here. Using it as interface seemed interesting and elegant.',
-          'Because it is a novel way to make selections, we tested the idea of a clickable beeswarm and were pleased to see we weren’t confusing people. For good measure, I added a little more shadow to the circles to help them feel button-y, especially on mobile.',
-          'We also worked with accessibility experts to make the game playable for more users. We were able to test the site and implement feedback from real people about the assistive-device experience. All together, this took a considerable amount of development time, probably 1/4 overall, and was a great learning experience. I’ve been in thousands of conversations about accessibility but this was the first time I worked on a project that really implemented it. I’m thankful to have had the opportunity.',
-        ],
-        publicationId: 'nbc',
-        images: ['senate.webp'],
-        detailImgs: ['ph_senate-game.png', 'senate-game.png'],
-        caption: 'TK tktkktkt',
-        role: 'design, dev (d3)',
-        articleUrl: 'https://www.nbcnews.com/politics/2022-election/senate-what-if-2022-rcna50037'
-      },
+ 
       {
         id: 'abortion-laws',
         title: 'Abortion law tracker',
@@ -401,23 +402,30 @@ const docPublicationsById = new Map(
 
 export const publications = publicationData.map((publication) => {
   const docPublication = docPublicationsById.get(publication.id);
-  const docArticlesById = new Map(
-    (docPublication?.articles ?? []).map((article) => [article.id, article]),
-  );
-  const existingArticleIds = new Set(publication.articles.map((article) => article.id));
-  const mergedArticles = [
-    ...publication.articles.map((article) => ({
-      ...article,
-      ...docArticlesById.get(article.id),
-    })),
-    ...(docPublication?.articles ?? []).filter((article) => !existingArticleIds.has(article.id)),
-  ];
-
-  return {
-    ...publication,
-    ...docPublication,
-    articles: mergedArticles,
-  };
+  
+  // If Google Docs has articles for this publication, use that order
+  if (docPublication?.articles) {
+    const hardcodedArticlesById = new Map(
+      publication.articles.map((article) => [article.id, article]),
+    );
+    
+    // Merge each doc article with its hardcoded counterpart (if it exists)
+    const mergedArticles = docPublication.articles.map((docArticle) => {
+      const hardcodedArticle = hardcodedArticlesById.get(docArticle.id);
+      return hardcodedArticle
+        ? { ...hardcodedArticle, ...docArticle }
+        : docArticle;
+    });
+    
+    return {
+      ...publication,
+      ...docPublication,
+      articles: mergedArticles,
+    };
+  }
+  
+  // Fall back to hardcoded articles if no Google Docs data exists
+  return publication;
 });
 
 export function getAllEntries(){

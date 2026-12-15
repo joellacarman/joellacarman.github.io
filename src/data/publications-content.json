@@ -49,7 +49,8 @@
           "title": "How will religions grow?",
           "publicationId": "natgeo",
           "content": [
-            "Most of our readers are in the United States, one of a few global outlier countries with a growing religiously non-affiliated population. Because of that, we may not see the future of religion the same way as people in the rest of the world. I organized the story to support that insight, a basic “you may think it’s like this, but it’s like that” framework, and to make spotting trends and comparing countries easy.",
+            "Most of our readers are in the United States, one of a few global outlier countries with a growing religiously non-affiliated population. Because of that, we may not see the future of religion the same way as people in the rest of the world.",
+            "For this look at Pew’s Future of World Religions study, I organized the data to support that insight, highlighting differences across regions and allowing the user to make country-level comparisons.",
             "The strong information design and elevated aesthetic were noted by judges from the Society for News Design, who awarded the piece a bronze medal in 2025."
           ],
           "images": [
@@ -187,6 +188,29 @@
           ]
         },
         {
+          "id": "senate",
+          "title": "Senate What If",
+          "publicationId": "nbc",
+          "content": [
+            "<i>Note: The original version of this interactive appears to no longer work as designed. An updated (and similar) 2026 version is <a href=\"https://www.nbcnews.com/specials/senate-seats-majority-midterms-what-if-2026\" target=\"_blank\" rel=\"noopener noreferrer\">here</a>.</i>",
+            "I designed this piece in response to a simple, three-part brief: The game should convey to the reader which seats are up for grabs in the midterms, which way a seat currently leans, and let the reader assign those seats to either party and see how the balance of power changes.",
+            "I saw a way to elegantly knock out all three of these using a beeswarm chart. The ability to show clustered data made it a natural way to visualize political leanings, even the mix of categorical (Cook ratings) and continuous (win margins) we had here. Using it as interface seemed interesting and elegant, and a bit of user testing revealed it was fairly intuitive.",
+            "We worked with accessibility experts to make the game playable for more users. We were able to test the site and implement feedback from real people about the assistive-device experience. All together, this took a considerable amount of development time, probably 1/4 overall, and was a great learning experience. I’ve been in thousands of conversations about accessibility but this was the first time I worked on a project that really implemented it and I’m thankful to have had the opportunity.",
+            "For 2026, when I was no longer at NBC, the team made some smart streamlining changes to small parts of the visual but left it largely as it was. I was honored to see a bit of my work survive without me and to see it featured in the <a href=\"https://www.datawrapper.de/blog/data-vis-dispatch-november-3-2026-midterm-elections-halloween-candies-and-the-30daymapchallenge\" target=\"_blank\" rel=\"noopener noreferrer\">Data Viz Dispatch</a>."
+          ],
+          "images": [
+            "senate.webp",
+            "senate-game.png",
+            "ph_senate-game.png"
+          ],
+          "date": "Oct. 3, 2022",
+          "role": "design | dev (d3)",
+          "articleUrl": "https://www.nbcnews.com/politics/2022-election/senate-what-if-2022-rcna50037",
+          "category": "games",
+          "caption": "TK tktkktkt",
+          "lightboxReady": true
+        },
+        {
           "id": "dominion-docs",
           "title": "Fox’s redactions",
           "publicationId": "nbc",
@@ -291,28 +315,6 @@
           "role": "illustration",
           "articleUrl": "https://www.nbcnews.com/data-graphics/pickleball-fastest-growing-sport-pandemic-rcna24620",
           "category": "illustration",
-          "caption": "TK tktkktkt",
-          "lightboxReady": true
-        },
-        {
-          "id": "senate",
-          "title": "Senate What If",
-          "publicationId": "nbc",
-          "content": [
-            "I designed this piece in response to a simple, three-part brief: The game should convey to the reader which seats are up for grabs in the midterms, which way a seat currently leans, and let the reader assign those seats to either party and see how the balance of power changes.",
-            "I saw a way to elegantly knock out all three of these using a beeswarm chart. The ability to show clustered data made it a natural way to visualize political leanings, even the mix of categorical (Cook ratings) and continuous (win margins) we had here. Using it as interface seemed interesting and elegant, and a bit of user testing revealed it was fairly intuitive.",
-            "We worked with accessibility experts to make the game playable for more users. We were able to test the site and implement feedback from real people about the assistive-device experience. All together, this took a considerable amount of development time, probably 1/4 overall, and was a great learning experience. I’ve been in thousands of conversations about accessibility but this was the first time I worked on a project that really implemented it and I’m thankful to have had the opportunity.",
-            "For 2026 (I was no longer at NBC) the team made some smart streamlining choices in the visual but left it largely as it was. I was honored to see a bit of my work survive without me."
-          ],
-          "images": [
-            "senate.webp",
-            "senate-game.png",
-            "ph_senate-game.png"
-          ],
-          "date": "Oct. 3, 2022",
-          "role": "design | dev (d3)",
-          "articleUrl": "https://www.nbcnews.com/politics/2022-election/senate-what-if-2022-rcna50037",
-          "category": "games",
           "caption": "TK tktkktkt",
           "lightboxReady": true
         },

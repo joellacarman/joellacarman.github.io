@@ -138,10 +138,21 @@
       
     }
   }
+
+  i {
+    display: block;
+    font-style: italic;
+    font-size: 16px;
+    line-height: 1.35;
+    margin-bottom: 30px;
+  }
 }
 
 .lightbox-close {
   align-items: center;
+  animation: fadeIn $transition-fast;
+  animation-delay: 0.25s;
+  animation-fill-mode: both;
   background: #000000ad;
   border: 0;
   border-radius: 5px;
@@ -154,9 +165,9 @@
   justify-content: center;
   line-height: 0.5;
   padding: 8px 6px 0px;
-  position: absolute;
-  right: 24px;
-  top: -20px;
+  position: fixed;
+  right: 39px;
+  top: 97px;
   transition: opacity $transition-fast;
   z-index: 1;
 
@@ -256,8 +267,8 @@
   }
 
   .lightbox-close {
-    right: -10px;
-    top: -30px;
+    right: 19px;
+    top: 61px;
   }
 }
 

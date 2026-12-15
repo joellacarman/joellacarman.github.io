@@ -16,6 +16,8 @@ const articles = publications.flatMap((publication) => {
   }));
 });
 
+console.log(articles)
+
 export function ScrollableContent({ selectedPublication }) {
   useEffect(() => {
     const targetElement = [...document.querySelectorAll('[data-publication-start]')]
